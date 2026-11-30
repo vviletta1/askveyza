@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guided website practice | Ask.Veyza</title>
+  <meta name="description" content="Practice requesting a quote on a phone or computer, one step at a time. Add the same guidance to your business website.">
+  <link rel="canonical" href="https://www.askveyza.com/guide"><link rel="icon" href="/assets/images/veyza-icon.svg">
+  <link rel="stylesheet" href="/assets/client-tools.css"><link rel="stylesheet" href="/assets/site-guide.css">
+  <script defer src="/assets/site-guide.js"></script><script defer src="/assets/practice.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to guided practice</a>
+<header class="tool-header"><a class="wordmark" href="/">ask<span>.</span>veyza</a><a href="/#free-tools">All free tools</a></header>
+<main class="workbench" id="main">
+  <header class="intro"><p class="overline">Customer walkthrough</p><h1>Practice asking for a quote</h1><p>Try a customer's view of a lawn-care website. You make each choice yourself. Everything here is practice.</p></header>
+  <div class="practice-layout">
+    <section class="practice-aside"><h2>Choose your view</h2>
+      <div role="group" aria-label="Practice screen size" class="switcher"><button type="button" data-size="phone" aria-pressed="true">Phone</button><button type="button" data-size="computer" aria-pressed="false">Computer</button></div>
+      <p>Choose <strong>Show me how</strong> inside the example for one instruction at a time. Use Back to repeat a step or End guide to stop.</p>
+      <p>Your screen stays private. The guide points to parts of this page. Each choice stays in your browser.</p>
+      <a href="#install">Add this guide to my site ↓</a>
+    </section>
+    <div class="device-stage"><section id="device" class="device" data-size="phone" aria-label="Practice business website">
+      <div class="device-bar"><span aria-hidden="true">● ● ●</span><span>Practice website</span></div>
+      <div class="practice-hero"><p>Juniper Lawn Care</p><h2>Get a lawn-care quote</h2></div>
+      <div class="practice-body">
+        <details data-veyza-guide><summary>Show me how</summary><ol>
+          <li data-for="pickService">Choose the kind of lawn care you need. You can change your choice before finishing.</li>
+          <li data-for="pickReply">Choose how you would like a business to reply. This practice form only asks for your preference.</li>
+          <li data-for="reviewRequest">Check the service and reply method shown. Select Finish practice when they look right.</li>
+        </ol></details>
+        <form id="practiceForm" autocomplete="off">
+          <div id="pickService" class="practice-step"><label for="service">Which service do you need?</label><select id="service" required><option value="">Choose a service</option><option>Weekly lawn care</option><option>Seasonal cleanup</option></select></div>
+          <div id="pickReply" class="practice-step"><label for="reply">How would you like a reply?</label><select id="reply" required><option value="">Choose a reply method</option><option>Phone call</option><option>Email</option></select></div>
+          <div id="reviewRequest" class="practice-step"><h3>Review your choices</h3><p id="practiceReview" aria-live="polite">Your choices will appear here.</p><button type="submit" id="finishPractice">Finish practice</button></div>
+        </form>
+        <p role="status" id="practiceStatus"></p><button type="button" class="secondary" id="restart" hidden>Practice again</button>
+        <noscript>Read the three instructions above. Interactive practice needs JavaScript.</noscript>
+      </div>
+    </section></div>
+  </div>
+  <section class="paper install" id="install"><h2>Add “Show me how” to your website</h2>
+    <p>Choose one job customers often call about, such as finding an estimate form. Write a short instruction for each step and point it to an element on the same page.</p>
+    <details><summary>Get the installation example</summary>
+      <p>Give this to the person who edits your site. Use your existing element IDs and your own wording. You can also save both guide files on your own domain.</p>
+      <pre id="embedCode"><code>&lt;link rel="stylesheet" href="https://www.askveyza.com/assets/site-guide.css"&gt;
+&lt;script defer src="https://www.askveyza.com/assets/site-guide.js"&gt;&lt;/script&gt;
+
+&lt;details data-veyza-guide&gt;
+  &lt;summary&gt;Show me how&lt;/summary&gt;
+  &lt;ol&gt;
+    &lt;li data-for="services"&gt;Choose the service you need.&lt;/li&gt;
+    &lt;li data-for="quote"&gt;Review your choices before sending.&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/details&gt;
+
+&lt;!-- Match the IDs on your existing visible headings or form groups. --&gt;
+&lt;h2 id="services"&gt;Our services&lt;/h2&gt;
+&lt;h2 id="quote"&gt;Your quote request&lt;/h2&gt;</code></pre>
+      <button type="button" class="secondary" id="copyEmbed">Copy installation example</button><p id="embedStatus" role="status"></p>
+      <p><a href="/assets/site-guide.js" download>Download guide script</a> · <a href="/assets/site-guide.css" download>Download guide styles</a></p>
+    </details><a href="/#contact">Ask Violetta about a walkthrough for my site →</a>
+  </section>
+</main><footer class="tool-footer"><a href="/quotes">Quote follow-up</a><a href="/privacy">Privacy</a></footer>
+</body></html>

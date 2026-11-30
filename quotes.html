@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote follow-up | Free business tool by Ask.Veyza</title>
+  <meta name="description" content="Keep track of quotes that need a reply and record what actually got paid. A free tool for small service businesses.">
+  <link rel="canonical" href="https://www.askveyza.com/quotes"><link rel="icon" href="/assets/images/veyza-icon.svg">
+  <link rel="stylesheet" href="/assets/client-tools.css"><script defer src="/assets/quote-book.js"></script><script defer src="/assets/quotes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to quote tracker</a>
+<header class="tool-header"><a class="wordmark" href="/">ask<span>.</span>veyza</a><a href="/#free-tools">All free tools</a></header>
+<main class="workbench" id="main">
+  <header class="intro"><p class="overline">Free business tool</p><h1>Quote follow-up</h1><p>See which estimates need a reply today and how much your customers have actually paid.</p></header>
+  <div class="metrics" aria-label="Quote totals">
+    <div><span>Follow-ups due</span><strong id="dueCount">—</strong><small>Today or earlier</small></div>
+    <div><span>Awaiting reply</span><strong id="openAmount">—</strong><small>Value of open estimates</small></div>
+    <div><span>Marked paid</span><strong id="paidAmount">—</strong><small>Payments you recorded</small></div>
+  </div>
+  <div class="quote-layout">
+    <section class="paper entry"><h2 id="formTitle">Add a quote</h2><p>Use a quote number or job nickname. Keep customer contact details in your own records.</p>
+      <form id="quoteForm">
+        <label for="reference">Quote reference</label><input id="reference" required maxlength="60" placeholder="e.g. Q-104" autocomplete="off">
+        <label for="quoted">Quoted amount ($)</label><input id="quoted" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" required>
+        <label for="due">Follow-up date</label><input type="date" id="due" required>
+        <label for="stage">Status</label><select id="stage"><option>Awaiting reply</option><option>Booked</option><option>Paid</option><option>Closed</option></select>
+        <div id="paymentField" hidden><label for="received">Actual payment received ($)</label><input id="received" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal"></div>
+        <div class="controls"><button type="submit" id="saveQuote" disabled>Save quote</button><button type="button" class="secondary" id="cancelEdit" hidden>Cancel edit</button></div>
+      </form>
+    </section>
+    <section class="paper records"><div class="section-title"><h2>Your quotes</h2><label class="filter">Show <select id="filter"><option value="all">All quotes</option><option value="due">Due for follow-up</option><option>Awaiting reply</option><option>Booked</option><option>Paid</option><option>Closed</option></select></label></div>
+      <p id="quoteStatus" class="feedback" role="status"></p><div id="quoteList"></div>
+      <details class="storage"><summary>Back up or move my quotes</summary><p>Quotes stay in this browser on this device. Download a backup before clearing browser data. Restoring adds missing quotes and keeps existing records.</p><div class="controls"><button type="button" id="backup" class="secondary">Download backup</button><label class="file-label">Restore backup<input id="restore" type="file" accept=".json,application/json"></label></div></details>
+      <p class="small-note">Follow-up dates appear here. You decide when to contact a customer.</p>
+    </section>
+  </div>
+  <noscript><p>Enable JavaScript to save quotes on this device.</p></noscript>
+</main><footer class="tool-footer"><a href="/#contact">Ask Violetta for help</a><a href="/privacy">Privacy</a></footer>
+</body></html>
