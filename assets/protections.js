@@ -8,6 +8,20 @@ const VeyzaProtections = (() => {
     {id: 'frame', label: 'Control over who can frame this page', fix: 'Please check which sites need to embed this page and restrict other framing with an appropriate policy.'}
   ];
   const test = pass => pass ? 'passed' : 'review';
+  function homepageAddress(input) {
+    const invalid = () => new Error('Enter just your public website domain, such as yourbusiness.com.');
+    if (typeof input !== 'string' || input.length > 300) throw invalid();
+    const raw = input.trim();
+    const domain = raw.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+    if (!domain || /[\s/\\@:?%#\[\]]/.test(domain)) throw invalid();
+    const url = new URL((/^http:\/\//i.test(raw) ? 'http://' : 'https://') + domain);
+    const host = url.hostname.replace(/\.$/, '');
+    const labels = host.split('.');
+    if (host.length > 253 || labels.length < 2 || !labels.every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label)) ||
+        !/^[a-z]/i.test(labels.at(-1)) || /\.(?:local|localhost|internal|test|invalid|example|arpa|onion|home|lan)$/i.test(host)) throw invalid();
+    url.hostname = host;
+    return url.href;
+  }
   function frame(headers) {
     const policies = String(headers['content-security-policy'] || '').split(',');
     let permissive = false, custom = false;
@@ -49,6 +63,6 @@ const VeyzaProtections = (() => {
     return [title, page.url, 'Review date: ' + when.slice(0, 10), ...lines,
       'Scope: four public-page settings. Account security, payment systems and breach history are outside this review.'].join('\n');
   }
-  return {checks, evaluate, valid, brief};
+  return {checks, evaluate, valid, brief, homepageAddress};
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = VeyzaProtections;

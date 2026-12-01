@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free small business cybersecurity tools | Ask.Veyza</title>
+  <meta name="description" content="Check four protections on your business homepage, review six everyday safeguards and find out what to do about a suspicious payment request.">
+  <link rel="canonical" href="https://www.askveyza.com/cybersecurity">
+  <link rel="icon" href="/assets/images/veyza-icon.svg">
+  <link rel="stylesheet" href="/assets/client-tools.css">
+  <link rel="stylesheet" href="/assets/cybersecurity.css">
+  <script defer src="/assets/protections.js"></script>
+  <script defer src="/assets/cybersecurity.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to cybersecurity tools</a>
+<header class="tool-header"><a class="wordmark" href="/" aria-label="Ask.Veyza home">ask<span>.</span>veyza</a><a href="/#free-tools">All free tools</a></header>
+<main class="workbench" id="main">
+  <div class="security-hero">
+    <div class="security-intro">
+      <p class="overline">Free business tools</p>
+      <h1>Cybersecurity for your business</h1>
+      <p>See what protects visitors on your website. Then check the habits that help keep your inbox, payments and customer records safe.</p>
+      <nav class="jump-links" aria-label="Choose a security tool">
+        <a href="#website">Check my website</a>
+        <a href="#readiness">Rate my business safeguards</a>
+        <a href="#payments">Get help with a payment request</a>
+      </nav>
+    </div>
+    <section class="domain-card" id="website" aria-labelledby="website-title">
+      <h2 id="website-title">Website protection check</h2>
+      <p>Enter a homepage you own or manage. We’ll check four settings your homepage sends to visitors’ browsers.</p>
+      <form id="domain-form" hidden>
+        <label for="domain">Your website domain</label>
+        <div class="domain-entry"><input id="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="yourbusiness.com" required aria-describedby="domain-hint"><button type="submit">Check website</button></div>
+        <small id="domain-hint">Use the domain only. No account or email needed.</small>
+      </form>
+      <p id="domain-status" class="status" role="status"></p>
+      <details><summary>What gets checked?</summary><ul>
+        <li>Whether your homepage opens over an encrypted connection (HTTPS).</li>
+        <li>Whether it tells browsers to use HTTPS on return visits.</li>
+        <li>Whether browsers are told to respect the file types your site sends.</li>
+        <li>Whether the page restricts which other sites can display it inside a frame.</li>
+      </ul></details>
+      <noscript><p>Turn on JavaScript to run the website check. Your web host can also review the four settings above.</p></noscript>
+    </section>
+  </div>
+
+  <section class="report" id="website-report" aria-labelledby="web-score" hidden>
+    <p class="overline">Homepage result</p>
+    <h2 id="web-score" tabindex="-1"></h2><p class="report-meta" id="web-when"></p>
+    <ul class="results-list" id="web-findings"></ul>
+    <p class="scope">This result covers the public homepage response. It cannot tell whether an account has been compromised or whether a payment is genuine.</p>
+    <button type="button" class="secondary" id="save-website">Download website report</button>
+  </section>
+
+  <section class="safeguards" id="readiness" aria-labelledby="readiness-title">
+    <div class="section-intro"><h2 id="readiness-title">Rate your business safeguards</h2>
+      <p>Answer six questions about how you work. You’ll see how many safeguards you have in place and a short list of things to do next. Your answers stay on this page.</p>
+    </div>
+    <form id="readiness-form" hidden>
+      <div id="safeguard-questions"></div>
+      <button type="submit">See my rating and action plan</button>
+    </form>
+    <noscript><p>Turn on JavaScript for a personal rating. You can also use the FTC’s small-business checklist below.</p></noscript>
+    <section class="report plan" id="readiness-report" aria-labelledby="plan-score" hidden>
+      <p class="overline">Your self-assessment</p>
+      <h3 id="plan-score" tabindex="-1"></h3><p id="plan-summary"></p>
+      <h4>Your next steps</h4><ol class="steps-list" id="plan-actions"></ol>
+      <button type="button" class="secondary" id="save-plan">Download my action plan</button>
+    </section>
+    <p class="source-links">Guidance for small businesses from the <a href="https://www.ftc.gov/business-guidance/small-businesses/cybersecurity">FTC</a> and <a href="https://csrc.nist.gov/pubs/sp/1300/final">NIST</a>.</p>
+  </section>
+
+  <section class="payment-help" id="payments" aria-labelledby="payments-title">
+    <div class="section-intro"><h2 id="payments-title">A supplier sent new bank details. What now?</h2>
+      <p>An invoice can arrive in a familiar email thread and still direct money to the wrong account. Choose the situation that fits.</p>
+    </div>
+    <details><summary>I haven’t sent the payment</summary>
+      <ol><li>Pause the payment. Use a phone number you already have on file for the supplier.</li><li>Call your usual contact and ask them to confirm the change. Use your normal approval process before updating the account.</li></ol>
+    </details>
+    <details><summary>I already sent the payment</summary>
+      <ol><li>Call your bank’s fraud department immediately using the number on your card, statement or banking app. Ask whether it can recall the transfer.</li><li>Keep the original email, invoice and transaction reference. In the U.S., report the incident to the <a href="https://www.ic3.gov/">FBI’s Internet Crime Complaint Center</a>.</li></ol>
+    </details>
+    <p class="source-links"><a href="https://www.ic3.gov/CrimeInfo/BEC">FBI guidance on business email and payment fraud</a></p>
+  </section>
+</main>
+<footer class="tool-footer"><a href="/quotes">Quote tracker</a><a href="/guide">Phone walkthrough</a><a href="/privacy">Privacy</a></footer>
+</body>
+</html>
