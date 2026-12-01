@@ -39,15 +39,8 @@
     node.textContent = text;
     return node;
   }
-  function download(name, lines) {
-    const url = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], {type:'text/plain;charset=utf-8'}));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = name;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  function setDownload(link, lines) {
+    link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(lines.join('\n') + '\n');
   }
 
   const websiteForm = byId('domain-form');
@@ -62,7 +55,6 @@
     nosniff:'The site tells browsers to respect the file types it sends.',
     frame:'The page limits which sites can display it inside a frame.'
   };
-  let websiteLines = [];
   function showWebsite(report) {
     if (!VeyzaProtections.valid(report.protections) || typeof report.host !== 'string' ||
         !Number.isFinite(Date.parse(report.checkedAt))) throw new Error('The result was incomplete. Please try again.');
@@ -83,9 +75,9 @@
       row.append(status, element('strong',item.label), element('p',item.detail));
       return row;
     }));
-    websiteLines = ['Ask.Veyza website protection check',when,title,'',
+    setDownload(byId('save-website'), ['Ask.Veyza website protection check',when,title,'',
       ...results.map(item => item.label + ' — ' + measuredLabels[item.state] + '. ' + item.detail),
-      '', websiteReport.querySelector('.scope').textContent];
+      '', websiteReport.querySelector('.scope').textContent]);
     websiteReport.hidden = false;
     byId('web-score').focus();
   }
@@ -93,13 +85,13 @@
     websiteReport.hidden = true;
     websiteStatus.textContent = '';
     address.removeAttribute('aria-invalid');
-    websiteLines = [];
+    byId('save-website').removeAttribute('href');
   });
   websiteForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (websiteButton.disabled) return;
     websiteReport.hidden = true;
-    websiteLines = [];
+    byId('save-website').removeAttribute('href');
     let homepage;
     try {
       homepage = VeyzaProtections.homepageAddress(address.value);
@@ -132,12 +124,10 @@
       address.readOnly = false;
     }
   });
-  byId('save-website').addEventListener('click', () => download('askveyza-website-check.txt', websiteLines));
   websiteForm.hidden = false;
 
   const readinessForm = byId('readiness-form');
   const readinessReport = byId('readiness-report');
-  let planLines = [];
   for (const item of safeguards) {
     const field = document.createElement('div');
     field.className = 'safeguard';
@@ -157,7 +147,7 @@
   }
   function showPlan() {
     const plan = buildPlan(Object.fromEntries(new FormData(readinessForm)));
-    if (!plan) { readinessReport.hidden = true; planLines = []; return; }
+    if (!plan) { readinessReport.hidden = true; byId('save-plan').removeAttribute('href'); return; }
     const title = plan.inPlace + ' of ' + plan.total + ' safeguards in place';
     const summary = plan.toSetUp + ' to set up · ' + plan.toConfirm + ' to confirm. Based on your answers.';
     byId('plan-score').textContent = title;
@@ -167,8 +157,8 @@
       li.append(element('strong',item.label),document.createTextNode(item.detail));
       return li;
     }));
-    planLines = ['Ask.Veyza business cybersecurity self-assessment',new Date().toLocaleDateString(),title,summary,'',
-      ...plan.actions.map((item,index) => (index + 1) + '. ' + item.label + ' — ' + item.detail)];
+    setDownload(byId('save-plan'), ['Ask.Veyza business cybersecurity self-assessment',new Date().toLocaleDateString(),title,summary,'',
+      ...plan.actions.map((item,index) => (index + 1) + '. ' + item.label + ' — ' + item.detail)]);
     readinessReport.hidden = false;
   }
   readinessForm.addEventListener('submit', event => {
@@ -177,6 +167,5 @@
     if (!readinessReport.hidden) byId('plan-score').focus();
   });
   readinessForm.addEventListener('change', () => { if (!readinessReport.hidden) showPlan(); });
-  byId('save-plan').addEventListener('click', () => download('askveyza-security-action-plan.txt', planLines));
   readinessForm.hidden = false;
 })();

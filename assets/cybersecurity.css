@@ -28,6 +28,7 @@
 .result-state[data-state=unknown] {color:#51475b}
 .results-list strong,.steps-list strong {display:block;margin:.15rem 0}
 .scope {margin:1rem 0}
+.report-download {display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1rem;border:1px solid #a599b6;border-radius:8px;background:#fff;color:var(--purple);font-weight:650}
 .safeguards,.payment-help {scroll-margin-top:1.25rem}
 .safeguards {border-top:1px solid var(--line);padding:clamp(2rem,4vw,3.5rem) 0}
 #safeguard-questions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;margin-bottom:1.2rem}
