@@ -1,0 +1,12 @@
+details[data-veyza-guide] {margin-block:1rem;color:inherit}
+details[data-veyza-guide] > summary {display:list-item;cursor:pointer;font:600 1rem/1.5 system-ui,sans-serif;color:inherit;padding:.65rem .35rem;min-height:44px;box-sizing:border-box;text-decoration:underline;text-underline-offset:.2em}
+details[data-veyza-guide] > ol {padding-inline-start:1.7rem}
+.veyza-step-current {outline:3px solid #6143bd!important;outline-offset:4px}
+.veyza-tip {box-sizing:border-box;display:block;margin:.85rem 0;padding:1rem;scroll-margin-block:6rem;border:2px solid #6143bd;border-radius:12px;background:#f3efff;color:#231939;font:400 1rem/1.5 system-ui,sans-serif;text-align:left;max-width:40rem}
+.veyza-tip h3,.veyza-tip p {font-family:inherit!important;color:#231939!important;letter-spacing:normal!important;margin:0 0 .45rem!important;line-height:1.45!important}
+.veyza-tip h3 {font-size:1rem!important}.veyza-tip p {font-size:1.04rem!important}
+.veyza-tip-actions {display:flex;flex-wrap:wrap;gap:.4rem}
+.veyza-tip-actions button {width:auto;min-width:44px;min-height:44px;padding:.45rem .75rem;border:1px solid #66567f;border-radius:8px;background:white;color:#332644;cursor:pointer;font:600 .95rem/1.25 system-ui,sans-serif}
+.veyza-tip-actions button:nth-child(2) {background:#483081;color:white}
+.veyza-tip-actions button:disabled {opacity:.5;cursor:default}
+.veyza-tip :focus-visible,details[data-veyza-guide] > summary:focus-visible {outline:3px solid #6344b9;outline-offset:2px}

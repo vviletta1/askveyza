@@ -1,14 +1,14 @@
 'use strict';
 
 const pageRoutes = {
-  home:['.hero','.plain-answer','.strip','#service'],
+  home:['.hero','#free-tools','.plain-answer','.strip','#service'],
   how:['#demo-video','#difference','#how','#start-simple'],
   services:['.service-subnav','#growth','#ads-seo','#sample-report','#business-twin'],
   pricing:['#pricing','#questions'],
   contact:['#request']
 };
 const deepRoutePage = {
-  top:'home',home:'home',service:'home',how:'how','demo-video':'how',difference:'how','start-simple':'how',
+  top:'home',home:'home','free-tools':'home',service:'home',how:'how','demo-video':'how',difference:'how','start-simple':'how',
   services:'services',growth:'services','ads-seo':'services','sample-report':'services','business-twin':'services',
   pricing:'pricing',questions:'pricing',contact:'contact',request:'contact'
 };

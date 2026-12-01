@@ -7,6 +7,7 @@
     }
   },
   "redirects": [
+    { "source": "/tools", "destination": "/#free-tools", "permanent": false },
     {
       "source": "/",
       "has": [
