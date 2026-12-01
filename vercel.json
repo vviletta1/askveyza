@@ -2,6 +2,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
+    "api/homepage-check.js": {
+      "maxDuration": 20
+    },
     "api/scan.js": {
       "maxDuration": 30
     }
