@@ -32,3 +32,20 @@
 .hero-tool-links a{display:inline-flex;align-items:center;min-height:44px;color:#513887;font-weight:650;text-underline-offset:.2em}
 .hero-v2 .hero-security{border-color:#9c88b5;color:#463254;background:#f5effb}
 @media (min-width:651px) and (max-width:850px){.nav nav{gap:12px}.nav nav a{white-space:nowrap}}
+
+/* Keep explanations readable on both the light pages and the dark results panel. */
+:root{--muted:#555160}
+[data-showcase][aria-pressed=false],.concept-chrome small,.showcase-bottom p{color:#5a5064}
+.concept-chrome small,.showcase-bottom p{font-size:.8125rem}
+.section-head .kicker,.buyout span,.fine{color:#59486c}
+#how .section-head .kicker{color:#dbcefa}
+.plan .popular{background:#60417c;color:white}
+#sample-report .report-copy,#sample-report .report-copy h2{color:#262239}
+#sample-report .report-copy p,#sample-report .report-copy label{color:#504759}
+#sample-report .report-copy a,#sample-report .report-copy .kicker,.sample-badge{color:#604473}
+.scenario-output h3,.scenario-output .jobs-compare strong,.scenario-output .scenario-results dd{color:white}
+.scenario-output .jobs-compare span,.scenario-output .scenario-results dt,.scenario-output .assumptions,.scenario-output .scenario-eyebrow{color:#eadff4}
+.scenario-output .capacity-note{background:#ede9f1;color:#34303c}
+#service .section-head .kicker{color:#dbcefa}
+#sample-report .sample-badge{color:#604473}
+.video-copy .kicker{color:#59486c}
