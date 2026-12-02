@@ -60,6 +60,15 @@ function updateScenario() {
 
 function inquiry() {
   const value = id => document.getElementById(id).value.trim();
+  if (value('goalChoice') === 'Request a live screen walkthrough') {
+    return [
+      'Hi Violetta,',
+      'I’d like to arrange a live website walkthrough for ' + value('business') + '.',
+      'Reply email: ' + value('replyEmail'),
+      'Website or profile: ' + (value('website') || 'Not provided'),
+      'Task or preferred time: ' + (value('requestNotes') || 'Please contact me to arrange a time.')
+    ].join('\n\n');
+  }
   return 'Hi Violetta,\n\nI would like to discuss a website or growth support for '+value('business')+'.\n\nReply email: '+value('replyEmail')+'\nWebsite or profile: '+(value('website')||'Not provided')+'\nWebsite plan: '+value('planChoice')+'\nMain goal: '+value('goalChoice')+'\nExtra support: '+value('supportChoice')+'\nPayment preference: '+value('paymentChoice')+'\nAdditional details: '+(value('requestNotes')||'None provided')+'\n\nPlease share next steps, the proposed scope, timeline, and any separate costs. I would like to review the proposal before committing.';
 }
 
@@ -85,3 +94,11 @@ document.addEventListener('keydown',event=>{
 });
 updateGrowthExample();
 updateScenario();
+
+if (new URLSearchParams(location.search).get('help') === 'walkthrough') {
+  document.querySelector('#request h2').textContent = 'Arrange a live walkthrough';
+  document.querySelector('#request .cta-box > div > p').textContent = 'Tell Violetta what you want to do on the website and when you’re available. She’ll email you to agree on a time and share the meeting details.';
+  document.getElementById('inquiryDetails').open = true;
+  document.getElementById('requestNotes').placeholder = 'What would you like to do together? Include a time and time zone if you have one.';
+  document.getElementById('goalChoice').value = 'Request a live screen walkthrough';
+}

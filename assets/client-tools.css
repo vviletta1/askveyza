@@ -62,3 +62,13 @@ summary {cursor:pointer;font-weight:700;min-height:44px;padding:.5rem 0}.small-n
 .install a {display:inline-block;margin-top:.4rem}
 @media (max-width:760px) {.quote-layout,.practice-layout {grid-template-columns:1fr}.practice-aside p {margin:.6rem 0}.entry {order:0}}
 @media (max-width:540px) {.tool-header,.tool-footer,.workbench {width:calc(100% - 28px)}.metrics {grid-template-columns:1fr}.metrics>div {grid-template-columns:1fr auto;gap:0 .5rem;padding:.7rem 1rem}.metrics>div+div {border-left:0;border-top:1px solid var(--line)}.metrics strong {grid-column:2;grid-row:1 / 3;align-self:center}.metrics small {grid-column:1}.quote-row {gap:.45rem}.quote-row button {padding:.55rem}.section-title {align-items:flex-start}.device-stage {padding:.5rem}}
+
+.live-help {margin:2rem 0;scroll-margin-top:1rem}
+.live-help > p,.session-options p,.live-help li {max-width:65ch}
+.session-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin:1.4rem 0}
+.session-options > div {display:flex;flex-direction:column;align-items:flex-start;padding:1.15rem;background:var(--paper);border:1px solid var(--line);border-radius:.75rem}
+.session-options p {margin:.6rem 0 1rem;color:var(--muted)}
+.session-action {display:inline-flex;align-items:center;min-height:44px;margin-top:auto;padding:.5rem 1rem;border:1px solid var(--purple);border-radius:.5rem;background:var(--purple);color:white;text-decoration:none;font-weight:650}
+.session-action.secondary {background:white;color:var(--purple)}
+.session-action:hover {text-decoration:underline}
+.live-help li + li {margin-top:.6rem}
