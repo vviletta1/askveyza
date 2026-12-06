@@ -4,6 +4,7 @@ const express = require('express');
 const path = require('node:path');
 const app = express();
 app.disable('x-powered-by');
+app.get('/api/cake-engine', require('./api/cake-engine'));
 app.all('/api/cake-inquiry', express.json({ limit: '850kb' }), require('./api/cake-inquiry'));
 app.use(express.json({ limit: '8kb' }));
 app.all('/api/owner-session', require('./api/owner-session'));

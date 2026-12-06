@@ -61,6 +61,7 @@
    const tier=catalog.tiers.indexOf(d.tiers)+1;
    const source=heart?{src:'/assets/images/cake-designs/'+(d.frosting==='Ivory'?'heart':'heart-blush')+'.webp',tint:!['Ivory','Blush'].includes(d.frosting)}:photoPath(tier,d.finish,d.frosting);
    showImage(source,d.frosting,[d.shape+' cake',d.tiers,d.frosting+' frosting',d.finish].join(', '));
+   window.currentCakeDesign=d;window.dispatchEvent(new Event('cake-design-change'));
    $('stage').dataset.shape=d.shape;
    const writing=$('inscription');
    writing.textContent=d.inscription;
@@ -70,6 +71,7 @@
  }
  function showStep(index,focus=true){
    step=index;document.querySelector('.designer').classList.toggle('choosing',step<2);steps.forEach((el,i)=>el.hidden=i!==step);
+   [...$('studioNav').children].forEach((b,i)=>b.setAttribute('aria-current',i===step?'step':'false'));
    $('back').hidden=!step;$('next').hidden=step===steps.length-1;
    $('progress').textContent='Step '+(step+1)+' of '+steps.length;
    $('next').textContent=step===2?'Review request':'Continue';
@@ -86,6 +88,11 @@
    for(const field of steps[step].querySelectorAll('input,select,textarea'))if(!field.reportValidity())return;
    if(step<steps.length-1)showStep(step+1);
  }
+ [...$('studioNav').children].forEach((button,i)=>button.onclick=()=>{
+   if(reading || sending)return;
+   if(i===3 && !f.date.form.checkValidity()){showStep(2);form.reportValidity();return;}
+   showStep(i);
+ });
  $('back').onclick=()=>showStep(step-1);$('next').onclick=advance;
  form.addEventListener('input',draw);draw();showStep(0,false);
  let photo='',revision=0,reading=false,sending=false,ready=false,direct=false,contactEmail='';

@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
+    "api/cake-engine.js": {"includeFiles":"node_modules/three/build/three.module.min.js"},
     "api/homepage-check.js": {
       "maxDuration": 20
     },
