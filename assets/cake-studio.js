@@ -53,7 +53,8 @@ function start(){
       const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.83,bumpMap:geo.attributes.uv?surface:null,bumpScale:.024,side:T.DoubleSide}));
       cake.add(mesh);return mesh;
     }
-    const board=mesh(new T.CylinderGeometry(radius+.23,radius+.23,.075,96),'#bd9c79');board.position.y=-.045;
+    const board=mesh(new T.LatheGeometry([[.001,-.09],[.68,-.09],[1.50,-.062],[1.61,-.024],[1.62,.003],[1.59,.018],[1.49,-.004],[.001,-.004]].map(([x,y])=>new T.Vector2(x,y)),100),'#e7d6c6');
+    const foot=mesh(new T.LatheGeometry([[.001,-.43],[.72,-.43],[.74,-.39],[.45,-.33],[.31,-.14],[.45,-.09]].map(([x,y])=>new T.Vector2(x,y)),72),'#e1cbbb');
     const dots=new Map();
     function bead(color,x,y,z,sx,sy=sx,sz=sx,rotation=0){
       if(!dots.has(color))dots.set(color,[]);
@@ -71,13 +72,14 @@ function start(){
       const shape=new T.Shape();
       if(cut)shape.moveTo(0,0);else shape.moveTo(edge[0][0],-edge[0][1]);
       for(const [x,z] of edge)shape.lineTo(x,-z);shape.closePath();
-      const frosting=window.cakeCatalog.colors[d.frosting];
+      const recipe=d.recipe?.[t]||d;
+      const frosting=window.cakeCatalog.colors[recipe.frosting];
       function layer(base,depth,color){
         const geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:12});
         geo.rotateX(-Math.PI/2);mesh(geo,color).position.y=y+base;
       }
       if(cut){
-        const crumb=sponge[d.flavor]||sponge.Vanilla, filling=fillings[d.filling]||'#fff0d8';
+        const crumb=sponge[recipe.flavor]||sponge.Vanilla, filling=fillings[recipe.filling]||'#fff0d8';
         layer(0,.195,crumb);layer(.195,.05,filling);layer(.245,.16,crumb);layer(.405,.05,filling);layer(.455,.175,crumb);layer(.63,.03,frosting);
         const coords=[];
         for(let i=1;i<edge.length;i++){
