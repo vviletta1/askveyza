@@ -2,20 +2,12 @@
 (async()=>{
  const form=document.getElementById('cakeForm'),f=form.elements,$=id=>document.getElementById(id);
  const shop=new URLSearchParams(location.search).get('shop') || 'demo';
- const ctx=$('cake').getContext('2d'), colors={Ivory:'#ffedca',Blush:'#f2aeb9',Lavender:'#c5afe3',Chocolate:'#926951'};
  const date=new Date();f.date.min=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
- function ellipse(x,y,rx,ry,color){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
  function draw(){
-   const count=f.tiers.selectedIndex+1;ctx.clearRect(0,0,640,470);
-   ellipse(320,377,216,32,'#d6bbb1');ellipse(320,366,213,28,'#fff9ee');
-   for(let tier=0;tier<count;tier++){
-     const radius=175-tier*38,y=342-tier*76,height=77;
-     const shade=ctx.createLinearGradient(320-radius,0,320+radius,0);shade.addColorStop(0,colors[f.frosting.value]);shade.addColorStop(.63,colors[f.frosting.value]);shade.addColorStop(1,'#aa8376');
-     ellipse(320,y,radius,25,shade);ctx.fillStyle=shade;ctx.fillRect(320-radius,y-height,radius*2,height);
-     ellipse(320,y-height,radius,25,colors[f.frosting.value]);
-     if(f.finish.value==='Pearls')for(let i=0;i<=24;i++){const angle=Math.PI*i/24;ellipse(320+radius*Math.cos(angle),y+24*Math.sin(angle),5,5,'#fff9ef');}
-     if(f.finish.value==='Sprinkles')for(let i=0;i<45;i++){const x=320-radius+10+(i*47)%(radius*2-20);const yy=y-height+18+(i*23)%50;ctx.save();ctx.translate(x,yy);ctx.rotate(i%3-.8);ctx.fillStyle=['#ab345d','#fbca50','#5a99a3'][i%3];ctx.fillRect(-2,-4,4,9);ctx.restore();}
-   }
+   const tier=f.tiers.selectedIndex+1;
+   const cake=$('cake');
+   cake.src='/assets/images/cake-designs/'+tier+'-'+f.finish.value.toLowerCase()+'-'+f.frosting.value.toLowerCase()+'.webp';
+   cake.alt=f.tiers.value+' with '+f.frosting.value.toLowerCase()+' buttercream'+(f.finish.value==='Plain'?' and a plain finish':' and '+f.finish.value.toLowerCase());
    $('designText').textContent=[f.tiers.value,f.flavor.value,f.frosting.value+' frosting',f.finish.value].join(' · ');
  }
  form.addEventListener('change',draw);draw();

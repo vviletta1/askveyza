@@ -1,6 +1,6 @@
 .designer{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1rem,4vw,4rem);align-items:start;margin-bottom:2rem}
-.sketch{position:sticky;top:1rem;background:#f8e8df;border:1px solid #e7ccc1;border-radius:1rem;padding:1.3rem;text-align:center;margin:0;color:#512c36}.sketch figcaption{font:1.8rem Georgia,serif}.sketch canvas{display:block;width:100%;height:auto}.sketch p{font-weight:600}
+.sketch{position:sticky;top:1rem;background:#f8e8df;border:1px solid #e7ccc1;border-radius:1rem;padding:1.3rem;text-align:center;margin:0;color:#512c36}.sketch figcaption{font:1.8rem Georgia,serif}.sketch img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:.7rem;margin-bottom:1rem}.sketch p{font-weight:600}
 #cakeForm fieldset{min-width:0;border:0;border-bottom:1px solid var(--line);margin:0 0 1.5rem;padding:0 0 1rem}legend{font-size:1.25rem;font-weight:700}.pair{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem}textarea{display:block;width:100%;font:inherit;padding:.65rem;border:1px solid #998fa5;border-radius:.45rem}#photoPreview{max-width:11rem;max-height:9rem;margin:.75rem 0;display:block}#orderingHelp{margin-bottom:2rem}#orderingHelp a{display:inline-block;margin-top:.8rem}#liveWidget button{margin:.5rem .35rem .5rem 0}
-@media(max-width:720px){.designer{grid-template-columns:1fr}.sketch{position:static}.sketch canvas{max-height:230px;object-fit:contain}}@media(max-width:390px){.pair{grid-template-columns:1fr}}
+@media(max-width:720px){.designer{grid-template-columns:1fr}.sketch{position:static}}@media(max-width:390px){.pair{grid-template-columns:1fr}}
 
 #photoPreview[hidden]{display:none}
