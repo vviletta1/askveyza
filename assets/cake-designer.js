@@ -25,6 +25,19 @@
    const label=choice('finish',finish,$('finishOptions'),finish);
    const thumb=new Image();thumb.src=photoPath(1,finish,'Blush').src;thumb.alt='';label.prepend(thumb);
  }
+ catalog.toppers.forEach(value=>choice('topper',value,$('topperOptions'),value));
+ for(const flavor of catalog.flavors)f.flavor.add(new Option(flavor,flavor));
+ for(const look of catalog.looks){
+   const button=document.createElement('button');button.type='button';
+   const thumb=new Image();thumb.alt='';thumb.src=photoPath(catalog.tiers.indexOf(look.tiers)+1,look.finish,look.frosting).src;
+   if(look.frosting==='Sage')thumb.style.filter='hue-rotate(125deg) saturate(.65)';
+   button.dataset.look=look.name;button.append(thumb,look.name);button.onclick=()=>{
+     f.shape.value='Round';
+     for(const key of ['tiers','flavor','filling','frosting','finish','topper'])f[key].value=look[key];
+     draw();
+   };
+   $('looks').append(button);
+ }
  for(const filling of catalog.fillings)f.filling.add(new Option(filling,filling));
  let frame=0,lastImage='';
  function showImage(source,color,alt){
@@ -53,10 +66,15 @@
  let step=0;
  function design(){
    const heart=f.shape.value==='Heart';
-   return {shape:f.shape.value,tiers:heart?'One tier':f.tiers.value,flavor:f.flavor.value,filling:f.filling.value,frosting:f.frosting.value,finish:heart?'Piped shells':f.finish.value,inscription:f.inscription.value.trim(),ink:f.ink.value};
+   return {shape:f.shape.value,tiers:heart?'One tier':f.tiers.value,flavor:f.flavor.value,filling:f.filling.value,frosting:f.frosting.value,finish:heart?'Piped shells':f.finish.value,inscription:f.inscription.value.trim(),ink:f.ink.value,topper:f.topper.value};
  }
  function draw(){
    const d=design(),heart=d.shape==='Heart';
+   for(const [i,button] of [...$('looks').children].entries()){
+     const look=catalog.looks[i];
+     button.setAttribute('aria-pressed',String(!heart && ['tiers','flavor','filling','frosting','finish','topper'].every(key=>look[key]===d[key])));
+   }
+   $('topperPhotoNote').hidden=d.topper==='None';
    $('tierChoice').hidden=heart;$('decorationChoice').hidden=heart;$('heartFinish').hidden=!heart;
    const tier=catalog.tiers.indexOf(d.tiers)+1;
    const source=heart?{src:'/assets/images/cake-designs/'+(d.frosting==='Ivory'?'heart':'heart-blush')+'.webp',tint:!['Ivory','Blush'].includes(d.frosting)}:photoPath(tier,d.finish,d.frosting);
@@ -67,7 +85,7 @@
    writing.textContent=d.inscription;
    writing.style.color={Cocoa:'#542e23',Berry:'#932349',Ivory:'#fff5db'}[d.ink];
    writing.style.fontSize=(d.inscription.length>30?'4':d.inscription.length>15?'5':'6')+'cqw';
-   $('designText').textContent=[d.shape,d.tiers,d.flavor,d.frosting,d.finish].join(' · ');
+   $('designText').textContent=[d.shape,d.tiers,d.flavor,d.frosting,d.finish,...(d.topper==='None'?[]:[d.topper])].join(' · ');
  }
  function showStep(index,focus=true){
    step=index;document.querySelector('.designer').classList.toggle('choosing',step<2);steps.forEach((el,i)=>el.hidden=i!==step);
@@ -128,7 +146,7 @@
    try{
      const payload={...Object.fromEntries(new FormData(form)),...design(),shop,photo,servings:Number(f.servings.value)};
      if(!direct){
-       const fields=['shape','tiers','flavor','filling','frosting','finish','inscription','ink','servings','date','name','email','notes'];
+       const fields=['shape','tiers','flavor','filling','frosting','finish','topper','inscription','ink','servings','date','name','email','notes'];
        const message=fields.map(key=>key[0].toUpperCase()+key.slice(1)+': '+payload[key]).join('\n');
        location.href='mailto:'+encodeURIComponent(contactEmail)+'?subject=Cake%20design%20inquiry&body='+encodeURIComponent(message);
        $('sendStatus').textContent='Review and send in your email app.'+(photo?' Attach your original inspiration photo there.':'');

@@ -4,7 +4,7 @@ const sharp = require('sharp');
 const auth = require('../lib/owner-auth');
 const catalog = require('../assets/cake-catalog');
 const choices = {
-  tiers:catalog.tiers, flavor:['Vanilla','Chocolate','Lemon','Ask the baker'],
+  tiers:catalog.tiers, flavor:catalog.flavors,
   frosting:Object.keys(catalog.colors), finish:Object.keys(catalog.finishes)
 };
 function client(slug='demo') {
@@ -15,6 +15,7 @@ function client(slug='demo') {
   return c && typeof c.name==='string' && /^[^\s@<>,]+@[^\s@<>,]+\.[^\s@<>,]+$/.test(c.email) ? c : null;
 }
 function valid(b) {
+  if(b.topper!=null && !catalog.toppers.includes(b.topper)) return false;
   if(b.filling!=null && !catalog.fillings.includes(b.filling)) return false;
   const shape=b.shape ?? 'Round';
   if(!['Heart','Round'].includes(shape) || (b.inscription!=null && (typeof b.inscription!=='string' || b.inscription.length>50)) || (b.ink!=null && !['Cocoa','Berry','Ivory'].includes(b.ink))) return false;
@@ -47,7 +48,7 @@ module.exports=async function cakeInquiry(req,res) {
   let attachment;
   if(b.photo){try{attachment=await imageAttachment(b.photo);}catch{return res.status(400).json({error:'Choose a smaller JPG or PNG photo and try again.'});}}
   const message={from:process.env.INQUIRY_FROM_EMAIL,to:[c.email],reply_to:b.email,subject:c.demo?'Ask.Veyza cake designer test':'New cake design inquiry',
-    text:[c.name,'Contact: '+b.name,'Reply email: '+b.email,'Event: '+b.date,'Servings: '+b.servings,'Shape: '+(b.shape||'Round'),'Filling: '+(b.filling||'Ask the baker'),'Cake message: '+(b.inscription||'None'),'Lettering color: '+(b.inscription?b.ink||'Cocoa':'None'),...Object.keys(choices).map(k=>k+': '+b[k]),'Notes: '+(b.notes||'None')].join('\n')};
+    text:[c.name,'Contact: '+b.name,'Reply email: '+b.email,'Event: '+b.date,'Servings: '+b.servings,'Shape: '+(b.shape||'Round'),'Filling: '+(b.filling||'Ask the baker'),'Topper: '+(b.topper||'None'),'Cake message: '+(b.inscription||'None'),'Lettering color: '+(b.inscription?b.ink||'Cocoa':'None'),...Object.keys(choices).map(k=>k+': '+b[k]),'Notes: '+(b.notes||'None')].join('\n')};
   if(attachment)message.attachments=[attachment];
   try {
     const id=crypto.createHash('sha256').update(JSON.stringify(message)+Math.floor(Date.now()/600000)).digest('hex');

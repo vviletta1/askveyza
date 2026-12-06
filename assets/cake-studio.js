@@ -6,8 +6,8 @@ const photo = byId('stage');
 const controls = byId('viewControls');
 const tau = Math.PI * 2;
 const ink = { Cocoa:'#542e23', Berry:'#932349', Ivory:'#fff5db' };
-const sponge = { Chocolate:'#67402e', Lemon:'#f2cf77', Vanilla:'#e0ba85' };
-const fillings = { 'Chocolate ganache':'#623d33', 'Raspberry preserves':'#ae3d56', 'Lemon curd':'#e5bb4b' };
+const sponge = { Chocolate:'#67402e', Lemon:'#f2cf77', Vanilla:'#e0ba85', 'Red velvet':'#993a44', Strawberry:'#df98a0', Almond:'#d8ad78' };
+const fillings = { 'Chocolate ganache':'#623d33', 'Raspberry preserves':'#ae3d56', 'Lemon curd':'#e5bb4b', 'Salted caramel':'#b27742', 'Strawberry cream':'#e7a1ad' };
 
 function start(){
   const renderer = new T.WebGLRenderer({antialias:true, alpha:true});
@@ -107,6 +107,28 @@ function start(){
             bead('#fff6e4',x+dx*Math.sin(a),cy+.078*Math.sin(p),z-dx*Math.cos(a),.057,.057,.049);
           }bead('#ddae50',x*1.035,cy,z*1.035,.045);
         }
+      }
+    }
+    // Set toppers along the back edge so the customer's inscription stays legible.
+    const top=count*height;
+    for(let i=0;i<3;i++){
+      const a=-Math.PI/2+(i-1)*.72,x=Math.cos(a)*topRadius*.63,z=Math.sin(a)*topRadius*.63;
+      if(d.topper==='Birthday candles'){
+        const candleHeight=.34+.09*(i%2);
+        const wax=mesh(new T.CylinderGeometry(.029,.033,candleHeight,14),['#d57f98','#80ada5','#e1bb76'][i]);
+        wax.position.set(x,top+candleHeight/2,z);
+        const wick=mesh(new T.CylinderGeometry(.007,.007,.034,8),'#584337');
+        wick.position.set(x,top+candleHeight+.014,z);
+      }else if(d.topper==='Macaron trio'){
+        const shell=['#c4867f','#b69bc0','#92ac82'][i];
+        bead(shell,x,top+.047,z,.126,.055,.116);
+        bead('#fff1d7',x,top+.092,z,.113,.025,.105);
+        bead(shell,x,top+.134,z,.126,.052,.116);
+      }else if(d.topper==='Summer berries'){
+        bead('#a63c50',x,top+.09,z,.094,.113,.085);
+        bead('#72884f',x,top+.193,z,.055,.016,.052);
+        bead('#404764',x+.079,top+.045,z+.055,.056);
+        for(let n=0;n<5;n++)bead('#e9b283',x+.079*Math.sin(n),top+.07+.023*(n%3),z+.073*Math.cos(n),.006,.01,.006);
       }
     }
     for(const [color,matrices] of dots){
