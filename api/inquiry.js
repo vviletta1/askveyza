@@ -13,7 +13,7 @@ module.exports = async function inquiry(req, res) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return res.status(400).json({ error: 'Invalid request.' });
   if (b.trap) return res.status(400).json({ error: 'Please try the email option.' });
   if (typeof b.business !== 'string' || !b.business.trim() || b.business.length > 120 || typeof b.email !== 'string' || b.email.length > 254 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(b.email) || /[\r\n]/.test(b.email) || typeof b.message !== 'string' || b.message.length > 4000 || !b.message.trim()) return res.status(400).json({ error: 'Enter your business name, a valid reply email, and a message.' });
-  if (auth.limited(req, 'inquiry', 3, 60 * 60 * 1000)) { res.setHeader('Retry-After', '3600'); return res.status(429).json({ error: 'Please email violetta@askveyza.com directly. Your request has not been sent.' }); }
+  if (auth.limited(req, 'inquiry', 3, 60 * 60 * 1000)) { res.setHeader('Retry-After', '3600'); return res.status(429).json({ error: 'Please use the email option to contact Ask.Veyza. Your request has not been sent.' }); }
   // Fixed recipient and sender: visitors cannot use this endpoint as an email relay.
   const designRequest = b.kind === 'design_request';
   const recipient = designRequest ? 'violetta@askveyza.com' : (process.env.INQUIRY_TO_EMAIL || 'violetta@askveyza.com');

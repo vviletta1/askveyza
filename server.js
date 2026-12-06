@@ -18,6 +18,7 @@ app.get(['/owner', '/owner.html', '/scanner-report', '/scanner-report.html', '/w
   res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
   res.sendFile(path.join(__dirname, 'owner.html'));
 });
+app.get('/business-tools', (_req,res) => res.sendFile(path.join(__dirname,'guide.html')));
 for (const page of ['cake-designer', 'privacy', 'service-details', 'example', 'quotes', 'guide', 'cybersecurity', 'design-request']) app.get(['/' + page, '/' + page + '.html'], (_req, res) => res.sendFile(path.join(__dirname, page + '.html')));
 const redirects = { tools: '/#free-tools', pricing: '/#pricing', 'how-it-works': '/#how', demo: '/#demo-video', waitlist: '/#request' };
 for (const [from, to] of Object.entries(redirects)) app.get(['/' + from, '/' + from + '.html'], (_req, res) => res.redirect(302, to));

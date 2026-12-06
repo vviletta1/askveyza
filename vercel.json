@@ -10,6 +10,7 @@
       "maxDuration": 30
     }
   },
+  "rewrites": [{"source":"/business-tools","destination":"/guide.html"}],
   "redirects": [
     { "source": "/tools", "destination": "/#free-tools", "permanent": false },
     {

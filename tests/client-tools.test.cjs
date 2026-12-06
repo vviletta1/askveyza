@@ -46,7 +46,7 @@ test('Both public tools and the embeddable assets are served through the applica
   const server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.once('listening', resolve));
   const base = 'http://127.0.0.1:' + server.address().port;
   try {
-    for (const [route, text] of [['/quotes','id="quoteForm"'],['/guide','data-veyza-guide'],['/','id="free-tools"'],
+    for (const [route, text] of [['/quotes','id="quoteForm"'],['/guide','Try the customer experience'],['/business-tools','Add tools to my subscription'],['/','id="free-tools"'],
       ['/style.css','{'],['/assets/site-guide.js','data-veyza-guide'],['/assets/site-guide.css','.veyza-tip'],
       ['/owner','/assets/protections.js']]) {
       const r = await fetch(base + route); assert.equal(r.status,200,route); assert.ok((await r.text()).includes(text),route);

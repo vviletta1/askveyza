@@ -166,7 +166,7 @@
  };
  try{
    const res=await fetch('/api/cake-inquiry?shop='+encodeURIComponent(shop));const cfg=await res.json();if(!res.ok)throw Error(cfg.error);
-   $('shop').textContent=cfg.name;$('destination').textContent=cfg.demo?'Test inquiry goes to Violetta at Ask.Veyza. No cake order is placed.':'Your request goes to '+cfg.name+' for availability and a quote.';
+   $('shop').textContent=cfg.name;$('destination').textContent=cfg.demo?'Test inquiry goes to Ask.Veyza. No cake order is placed.':'Your request goes to '+cfg.name+' for availability and a quote.';
    direct=cfg.enabled;contactEmail=cfg.contactEmail;ready=!!contactEmail;
    if(!direct){$('sendCake').textContent='Prepare inquiry email';$('sendStatus').textContent='Your email app will open so you can review and send. Attach your original photo there.';}
    update();

@@ -22,7 +22,7 @@
       const response = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ business: document.getElementById('business').value.trim(), email: document.getElementById('replyEmail').value.trim(), trap: document.getElementById('contactTrap').value, message: inquiry() }), signal: AbortSignal.timeout(15000) });
       const data = await response.json();
       if (!response.ok || data.ok !== true) throw new Error(data.error || 'Delivery could not be confirmed. Please use the email option.');
-      status.textContent = 'Your request was accepted for email delivery to Violetta. Thank you!';
+      status.textContent = 'Your request was accepted for email delivery to Ask.Veyza. Thank you!';
     } catch (error) { status.textContent = error.name === 'TimeoutError' ? 'Delivery could not be confirmed. Your entries are still here. Use the email or copy option.' : error.message; }
     finally { busy = false; button.disabled = false; }
   });
