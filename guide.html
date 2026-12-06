@@ -12,7 +12,7 @@
 <a class="skip" href="#main">Skip to guided practice</a>
 <header class="tool-header"><a class="wordmark" href="/">ask<span>.</span>veyza</a><a href="/#free-tools">All free tools</a></header>
 <main class="workbench" id="main">
-  <header class="intro"><p class="overline">Customer walkthrough</p><h1>Practice asking for a quote</h1><p>Try a customer's view of a lawn-care website. You make each choice yourself. For one-on-one help, <a href="#live-help">arrange a live screen walkthrough</a>.</p></header>
+  <header class="intro"><p class="overline">Customer walkthrough</p><h1>Practice asking for a quote</h1><p>Try a customer's view of a lawn-care website. You make each choice yourself. For one-on-one help, <a href="#walkthrough">arrange a live screen walkthrough</a>.</p></header>
   <div class="practice-layout">
     <section class="practice-aside"><h2>Choose your view</h2>
       <div role="group" aria-label="Practice screen size" class="switcher"><button type="button" data-size="phone" aria-pressed="true">Phone</button><button type="button" data-size="computer" aria-pressed="false">Computer</button></div>
@@ -39,7 +39,19 @@
       </div>
     </section></div>
   </div>
-  <section class="paper live-help" id="live-help" aria-labelledby="live-help-title">
+  <section class="paper live-help" id="live-help" aria-labelledby="order-title">
+    <h2 id="order-title">Help customers while they order</h2>
+    <p>A shopper calls your bakery about a birthday cake. While you talk, they open help on your ordering page and read you a short code. You can point out the frosting choices while they pick their favorite. They can end help at any time.</p>
+    <p>For a catering menu, use the same button to guide customers through portions, pickup options, or a quote request.</p>
+    <a class="session-action" href="/cake-designer">Try designing a cake</a>
+    <section id="install-ordering"><h3>Add this to your business website</h3>
+    <p>Choose a cake inquiry form, live ordering help, or both. Cake requests go to your shop’s inbox. Live help needs a connected Cobrowse.io account and a staff member available by phone.</p>
+    <a href="/design-request">Ask Violetta to set it up for my shop</a>
+    <details><summary>Installation details for your web designer</summary><p>After Ask.Veyza connects the bakery inbox, link your menu to the designer using your assigned shop ID. For live help, add the button to the ordering page, use your public Cobrowse.io license and sign staff in to the provider dashboard. Mark private sections with data-order-private and keep the widget off payment and account pages. Test the staff view before inviting customers.</p>
+    <pre><code>&lt;a href="https://www.askveyza.com/cake-designer?shop=YOUR_SHOP"&gt;Design your cake&lt;/a&gt;
+&lt;div data-order-help data-license="YOUR_PUBLIC_LICENSE"&gt;&lt;/div&gt;
+&lt;script defer src="https://www.askveyza.com/assets/order-help.js"&gt;&lt;/script&gt;</code></pre></details></section></section>
+  <section class="paper live-help" id="walkthrough" aria-labelledby="live-help-title">
     <h2 id="live-help-title">Get live screen help</h2>
     <p>Want someone to show you where to click? Request a time with Violetta. In the meeting, you can watch her demonstrate a task or share your own window and work through it together.</p>
     <div class="session-options">
