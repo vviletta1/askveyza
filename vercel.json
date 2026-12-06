@@ -10,8 +10,8 @@
       "maxDuration": 30
     }
   },
-  "rewrites": [{"source":"/business-tools","destination":"/guide.html"}],
   "redirects": [
+    {"source":"/guide","destination":"/business-tools","permanent":false},
     { "source": "/tools", "destination": "/#free-tools", "permanent": false },
     {
       "source": "/",

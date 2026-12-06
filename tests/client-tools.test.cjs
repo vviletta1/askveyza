@@ -53,7 +53,7 @@ test('Both public tools and the embeddable assets are served through the applica
     }
     const resp = await fetch(base + '/tools', {redirect:'manual'});
     assert.equal(resp.headers.get('location'), '/#free-tools');
-    for (const page of ['quotes','guide']) for (const m of fs.readFileSync(path.join(__dirname,'..',page+'.html'),'utf8').matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g)) {
+    for (const page of ['quotes','business-tools']) for (const m of fs.readFileSync(path.join(__dirname,'..',page+'.html'),'utf8').matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g)) {
       assert.ok(fs.existsSync(path.join(__dirname,'..', m[1])),m[1]);
     }
   } finally { await new Promise(resolve => server.close(resolve)); }
