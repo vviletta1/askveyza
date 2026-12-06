@@ -1,0 +1,28 @@
+name: Security Watch
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: security-watch-production
+  cancel-in-progress: false
+jobs:
+  check:
+    if: vars.SECURITY_WATCH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit
+      - run: node scripts/run-security-watch.js
+        env:
+          WATCH_CLIENTS_JSON: ${{ secrets.WATCH_CLIENTS_JSON }}
+          WATCH_REDIS_URL: ${{ secrets.WATCH_REDIS_URL }}
+          WATCH_REDIS_TOKEN: ${{ secrets.WATCH_REDIS_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          INQUIRY_FROM_EMAIL: ${{ secrets.INQUIRY_FROM_EMAIL }}

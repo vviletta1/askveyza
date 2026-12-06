@@ -6,6 +6,7 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '8kb' }));
 app.all('/api/owner-session', require('./api/owner-session'));
+app.all('/api/security-watch', require('./api/security-watch'));
 app.all('/api/inquiry', require('./api/inquiry'));
 app.all('/api/scan', require('./api/scan'));
 app.all('/api/homepage-check', require('./api/homepage-check'));
