@@ -102,3 +102,8 @@ if (new URLSearchParams(location.search).get('help') === 'walkthrough') {
   document.getElementById('requestNotes').placeholder = 'What would you like to do together? Include a time and time zone if you have one.';
   document.getElementById('goalChoice').value = 'Request a live screen walkthrough';
 }
+
+if (new URLSearchParams(location.search).get('help') === 'security-watch') {
+  document.querySelector('#request h2').textContent = 'Ask about Security Watch';
+  document.getElementById('goalChoice').value = 'Ask about Security Watch monitoring';
+}

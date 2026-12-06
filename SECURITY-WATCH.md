@@ -1,0 +1,16 @@
+# Security Watch enrollment
+
+Use one GitHub scheduled runner for all enrolled customers. It reads approved public pages without submitting forms or completing purchases. Enrollment is owner-managed after agreeing on coverage and billing with each customer. The public form only requests information.
+
+1. In a private Upstash Redis database, create a write token for the runner and a read-only token for Owner Studio. Set WATCH_REDIS_URL and WATCH_REDIS_TOKEN on the owner Vercel project using the read-only token. Set the same URL and the write token as GitHub Actions secrets. The database holds monitoring records, including approved paths and pending email notifications. Restrict access.
+2. Set RESEND_API_KEY and INQUIRY_FROM_EMAIL in Actions using the verified sender for Ask.Veyza. The customer and violetta@askveyza.com receive confirmed link alerts, recoveries, and monthly email summaries. Only Violetta receives form alerts.
+3. Put the approved list in the WATCH_CLIENTS_JSON Actions secret. Use a unique stable id per subscriber. Never commit real names, addresses, provider tokens or private URLs. Each enrolled anchor must appear in the public server-rendered HTML and have a unique visible label or accessible name. Supply only public destinations that can safely be opened with GET. Use final when the approved link normally redirects. Checks compare the full URL except its fragment.
+4. Optionally add cloudflare to each enrollment. Use a scoped read-only analytics token. zone enables AI traffic on the exact enrolled hostname. account and a dedicated Turnstile siteKey enable aggregate challenge counts for one form. A shared widget combines traffic, so use a dedicated widget. Missing permissions show as unavailable. The runner reads the previous UTC day. It reports requests self-identifying as GPTBot, ClaudeBot or OAI-SearchBot; names can be spoofed. It does not block crawlers. At least 20 issued challenges with fewer than half as many recorded solves triggers an owner review; this is an operational threshold, not proof of fraud.
+5. Set Actions variable SECURITY_WATCH_ENABLED to true after enrollment. Run the Security Watch workflow manually to verify the first results. The hourly schedule operates on the default branch. Two failing observations at least 15 minutes apart open a link incident. Request timeouts and sites that block the checker can also trigger a review. Monthly email counts reflect only collected days. A stopped scheduler shows as overdue in Owner Studio after three hours. Provider outages or a stopped scheduler can delay notifications.
+6. To stop a subscription, remove it from the secret and run the workflow. Its dashboard entry is removed at the next run. Individual records expire 90 days after the last write, or delete the watch:v1:client:<id> key directly. Keep a single workflow writer per database.
+
+Example secret shape, with placeholders:
+
+```json
+[{"id":"example-shop","name":"Example shop","host":"www.example.com","email":"owner@example.com","links":[{"page":"https://www.example.com/","label":"Book now","destination":"https://www.example.com/book"}],"cloudflare":{"zone":"ZONE_ID","account":"ACCOUNT_ID","siteKey":"FORM_SITE_KEY","token":"READ_ONLY_TOKEN"}}]
+```
