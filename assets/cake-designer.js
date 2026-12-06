@@ -4,17 +4,63 @@
  const shop=new URLSearchParams(location.search).get('shop') || 'demo';
  const date=new Date();f.date.min=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
  const steps=[...form.querySelectorAll('.step')];
+ const catalog=window.cakeCatalog;
+ function choice(group,value,container,caption){
+   const label=document.createElement('label'),input=document.createElement('input');
+   input.type='radio';input.name=group;input.value=value;input.checked=!container.children.length;
+   label.append(input,caption);container.append(label);return label;
+ }
+ catalog.tiers.forEach((tier,i)=>choice('tiers',tier,$('tierOptions'),String(i+1)).setAttribute('title',tier));
+ for(const [name,hex] of Object.entries(catalog.colors)){
+   const label=choice('frosting',name,$('colorOptions'),name);
+   label.style.setProperty('--swatch',hex);
+ }
+ function photoPath(tier,finish,color){
+   const style=catalog.finishes[finish];
+   const original=tier<=3 && ['pearls','plain','sprinkles'].includes(style);
+   const photographicColor=original && ['Ivory','Blush','Chocolate','Lavender'].includes(color)?color:'Blush';
+   return {src:'/assets/images/cake-designs/'+tier+'-'+style+'-'+photographicColor.toLowerCase()+'.webp', tint:photographicColor!==color};
+ }
+ for(const finish of Object.keys(catalog.finishes)){
+   const label=choice('finish',finish,$('finishOptions'),finish);
+   const thumb=new Image();thumb.src=photoPath(1,finish,'Blush').src;thumb.alt='';label.prepend(thumb);
+ }
+ for(const filling of catalog.fillings)f.filling.add(new Option(filling,filling));
+ let frame=0,lastImage='';
+ function showImage(source,color,alt){
+   const img=$('cake'),canvas=$('tintedCake');
+   img.alt=alt;canvas.setAttribute('aria-label',alt);
+   const key=source.src+'|'+color;if(key===lastImage)return;lastImage=key;
+   const current=++frame;
+   img.src=source.src;img.hidden=false;canvas.hidden=true;
+   if(!source.tint)return;
+   img.decode().then(()=>{
+     if(current!==frame)return;
+     canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+     const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+     const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),data=pixels.data;
+     const target=catalog.colors[color].slice(1).match(/../g).map(v=>parseInt(v,16));
+     for(let i=0;i<data.length;i+=4){
+       const r=data[i],g=data[i+1],b=data[i+2];
+       const mask=Math.max(0,Math.min(1,(r-g-9)/22,(b-g+13)/15));
+       if(!mask)continue;
+       const light=Math.pow((.30*r+.59*g+.11*b)/175,1.1);
+       for(let c=0;c<3;c++)data[i+c]=data[i+c]*(1-mask)+Math.min(255,target[c]*light)*mask;
+     }
+     ctx.putImageData(pixels,0,0);canvas.hidden=false;img.hidden=true;
+   }).catch(()=>{if(current===frame)lastImage='';});
+ }
  let step=0;
  function design(){
    const heart=f.shape.value==='Heart';
-   return {shape:f.shape.value,tiers:heart?'One tier':f.tiers.value,flavor:f.flavor.value,frosting:heart?'Ivory':f.frosting.value,finish:heart?'Piped shells':f.finish.value,inscription:f.inscription.value.trim(),ink:f.ink.value};
+   return {shape:f.shape.value,tiers:heart?'One tier':f.tiers.value,flavor:f.flavor.value,filling:f.filling.value,frosting:f.frosting.value,finish:heart?'Piped shells':f.finish.value,inscription:f.inscription.value.trim(),ink:f.ink.value};
  }
  function draw(){
    const d=design(),heart=d.shape==='Heart';
-   $('tierChoice').hidden=heart;$('roundFinish').hidden=heart;$('heartFinish').hidden=!heart;
-   const image=heart?'heart':(f.tiers.selectedIndex+1)+'-'+d.finish.toLowerCase()+'-'+d.frosting.toLowerCase();
-   $('cake').src='/assets/images/cake-designs/'+image+'.webp';
-   $('cake').alt=[d.shape+' cake',d.tiers,d.frosting+' frosting',d.finish].join(', ');
+   $('tierChoice').hidden=heart;$('decorationChoice').hidden=heart;$('heartFinish').hidden=!heart;
+   const tier=catalog.tiers.indexOf(d.tiers)+1;
+   const source=heart?{src:'/assets/images/cake-designs/'+(d.frosting==='Ivory'?'heart':'heart-blush')+'.webp',tint:!['Ivory','Blush'].includes(d.frosting)}:photoPath(tier,d.finish,d.frosting);
+   showImage(source,d.frosting,[d.shape+' cake',d.tiers,d.frosting+' frosting',d.finish].join(', '));
    $('stage').dataset.shape=d.shape;
    const writing=$('inscription');
    writing.textContent=d.inscription;
@@ -23,13 +69,13 @@
    $('designText').textContent=[d.shape,d.tiers,d.flavor,d.frosting,d.finish].join(' · ');
  }
  function showStep(index,focus=true){
-   step=index;steps.forEach((el,i)=>el.hidden=i!==step);
+   step=index;document.querySelector('.designer').classList.toggle('choosing',step<2);steps.forEach((el,i)=>el.hidden=i!==step);
    $('back').hidden=!step;$('next').hidden=step===steps.length-1;
    $('progress').textContent='Step '+(step+1)+' of '+steps.length;
    $('next').textContent=step===2?'Review request':'Continue';
    if(step===3){
      const d=design();const review=$('review');review.replaceChildren();
-     for(const [label,value] of Object.entries({Cake:$('designText').textContent,Lettering:d.inscription?d.inscription+' ('+d.ink+')':'None','Event date':f.date.value,Servings:f.servings.value,Contact:f.namedItem('name').value+' · '+f.email.value,Photo:photo?'Attached':'None',Notes:f.notes.value||'None'})){
+     for(const [label,value] of Object.entries({Cake:$('designText').textContent,Filling:d.filling,Lettering:d.inscription?d.inscription+' ('+d.ink+')':'None','Event date':f.date.value,Servings:f.servings.value,Contact:f.namedItem('name').value+' · '+f.email.value,Photo:photo?'Attached':'None',Notes:f.notes.value||'None'})){
        const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;review.append(dt,dd);
      }
    }
@@ -75,7 +121,7 @@
    try{
      const payload={...Object.fromEntries(new FormData(form)),...design(),shop,photo,servings:Number(f.servings.value)};
      if(!direct){
-       const fields=['shape','tiers','flavor','frosting','finish','inscription','ink','servings','date','name','email','notes'];
+       const fields=['shape','tiers','flavor','filling','frosting','finish','inscription','ink','servings','date','name','email','notes'];
        const message=fields.map(key=>key[0].toUpperCase()+key.slice(1)+': '+payload[key]).join('\n');
        location.href='mailto:'+encodeURIComponent(contactEmail)+'?subject=Cake%20design%20inquiry&body='+encodeURIComponent(message);
        $('sendStatus').textContent='Review and send in your email app.'+(photo?' Attach your original inspiration photo there.':'');
