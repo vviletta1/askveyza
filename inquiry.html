@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send an inquiry | Ask.Veyza</title>
+  <meta name="description" content="Tell Ask.Veyza what you'd like help with. Choose one or more services, from a new website to Cake Studio, screen-share help and review tools.">
+  <link rel="canonical" href="https://www.askveyza.com/inquiry"><link rel="icon" href="/assets/images/veyza-icon.svg">
+  <link rel="stylesheet" href="/assets/client-tools.css"><link rel="stylesheet" href="/assets/inquiry-form.css"><script defer src="/assets/inquiry-form.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the inquiry form</a>
+<header class="tool-header"><a class="wordmark" href="/">ask<span>.</span>veyza</a><a href="/design-request">Request a website design</a></header>
+<main class="workbench" id="main">
+  <header class="intro"><p class="overline">Contact Ask.Veyza</p><h1>Send an inquiry</h1><p>Choose everything you’re interested in, tell us a little about your business, and we’ll reply by email. No commitment and nothing to pay.</p></header>
+  <form class="paper iq-form" id="inquiryForm" novalidate>
+    <fieldset class="iq-services"><legend>What would you like to use? <small>Choose as many as you like.</small></legend>
+      <div class="iq-grid">
+        <label class="iq-opt"><input type="checkbox" name="svc" value="A new website"><span><b>A new website</b><small>Starter, Growth or Pro plan</small></span></label>
+        <label class="iq-opt"><input type="checkbox" name="svc" value="Website redesign or updates"><span><b>Redesign or update my site</b><small>Make my current site look and work better</small></span></label>
+        <label class="iq-opt"><input type="checkbox" name="svc" value="Cake Studio (3D cake designer)"><span><b>Cake Studio</b><small>3D cake designer for my bakery</small></span></label>
+        <label class="iq-opt"><input type="checkbox" name="svc" value="Live screen-share help"><span><b>Live screen-share help</b><small>A guided session on my website</small></span></label>
+        <label class="iq-opt"><input type="checkbox" name="svc" value="Free website review"><span><b>Free website review</b><small>A personal look at my current site</small></span></label>
+        <label class="iq-opt"><input type="checkbox" name="svc" value="Google reviews help"><span><b>Google reviews</b><small>Replies, getting more reviews, QR sign</small></span></label>
+        <label class="iq-opt"><input type="checkbox" name="svc" value="SEO and local visibility"><span><b>Show up on Google</b><small>SEO and local visibility</small></span></label>
+        <label class="iq-opt"><input type="checkbox" name="svc" value="Website security"><span><b>Website security</b><small>Security check and monitoring</small></span></label>
+        <label class="iq-opt"><input type="checkbox" name="svc" value="Quote follow-up"><span><b>Quote follow-up</b><small>Track estimates and follow-ups</small></span></label>
+        <label class="iq-opt"><input type="checkbox" name="svc" value="Ads and social content"><span><b>Ads and social content</b><small>Google Ads, ad designs, social posts</small></span></label>
+        <label class="iq-opt"><input type="checkbox" name="svc" value="Something else"><span><b>Something else</b><small>Tell us below</small></span></label>
+      </div>
+      <p class="iq-err" id="svcError" hidden>Choose at least one option.</p>
+    </fieldset>
+    <div class="iq-pair"><label>Business name<input id="iqBusiness" maxlength="120" required autocomplete="organization"></label><label>Your name<input id="iqName" maxlength="100" required autocomplete="name"></label></div>
+    <div class="iq-pair"><label>Email<input id="iqEmail" type="email" maxlength="254" required autocomplete="email"></label><label>Phone <small>(optional)</small><input id="iqPhone" type="tel" maxlength="40" autocomplete="tel"></label></div>
+    <div class="iq-pair"><label>Current website or social page <small>(optional)</small><input id="iqWebsite" maxlength="250" placeholder="yourbusiness.com"></label><label>Best way to reach you<select id="iqReach"><option>Email</option><option>Phone call</option><option>Text message</option><option>Screen-share video call</option></select></label></div>
+    <label>Anything else we should know? <small>(optional)</small><textarea id="iqMessage" rows="4" maxlength="2000" placeholder="Your goals, timeline, budget, or questions"></textarea></label>
+    <input type="text" id="iqTrap" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="controls"><button type="submit" id="iqSend">Send my inquiry →</button><a class="iq-mail" id="iqMail" href="mailto:violetta@askveyza.com">Open my email app instead</a></div>
+    <p class="feedback" id="iqStatus" role="status"></p>
+    <p class="small-note">Your inquiry goes to Ask.Veyza at violetta@askveyza.com. We only use your details to reply.</p>
+  </form>
+</main><footer class="tool-footer"><a href="/">Ask.Veyza home</a><a href="/#pricing">Pricing</a><a href="/privacy">Privacy</a></footer>
+</body></html>

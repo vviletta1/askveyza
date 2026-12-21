@@ -205,3 +205,6 @@ section{padding:104px 0}
 .qs-error{color:#a3261b!important}
 @media(max-width:900px){.qs-grid{grid-template-columns:1fr;gap:28px}}
 @media(max-width:520px){.qs-form{flex-direction:column}.qs-form button{min-height:48px}}
+.nav-inq{border:1.5px solid var(--violet)!important;color:var(--violet)!important;font-size:.88rem!important;padding:10px 16px!important;border-radius:10px;font-weight:600!important;text-decoration:none}
+.nav-inq:hover{background:var(--violet-l)}
+@media(max-width:1180px){nav .nav-inq{padding:9px 12px!important}}
