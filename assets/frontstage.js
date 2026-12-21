@@ -1,7 +1,7 @@
 (function(){
  'use strict';
  const examples={
-  lawn:{brand:'JUNIPER / LAWN CARE',kicker:'A LITTLE CARE GOES A LONG WAY',headline:'A yard you\nlove coming\nhome to.',description:'Thoughtful lawn care.\nA simpler weekend.',cta:'Let’s talk about your yard ↗',art:'ROOM\nTO GROW.',services:['Lawn care','Seasonal cleanups','Local service']},
+  lawn:{brand:'FAIRHAVEN / LAWN & LANDSCAPE',kicker:'CYPRESS & NW HOUSTON',headline:'Weekly lawn\ncare, done\nright.',description:'Mowing from $45 a visit.\nFree quotes in one day.',cta:'Get a free quote ↗',art:'FREE\nQUOTES.',services:['Weekly mowing','Seasonal cleanups','Free quotes']},
   salon:{brand:'LUNA / BEAUTY STUDIO',kicker:'A LITTLE TIME, JUST FOR YOU',headline:'Your style.\nYour moment.\nYour kind of glow.',description:'Beauty that feels like you.\nFind your next favorite look.',cta:'Explore your next appointment ↗',art:'FEEL\nLIKE YOU.',services:['Hair & color','Beauty services','Appointments']},
   cleaning:{brand:'FRESH START / CLEANING',kicker:'LESS TO DO. MORE ROOM TO LIVE.',headline:'Come home\nto a fresh\nstart.',description:'Thoughtful cleaning.\nMore time for your life.',cta:'Find your clean-home plan ↗',art:'SPACE\nTO BREATHE.',services:['Home cleaning','Move-out cleans','Request a quote']}
  };

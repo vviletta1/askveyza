@@ -52,8 +52,8 @@ test('Review comparisons match the same URL and check; older backups gain option
 });
 test('Company backups encrypt, reject wrong keys/tampering, and validate their shape', async () => {
  const data=M.sampleData();M.validate(data);const salt=M.salt(),key=await M.derive('test-only-backup-key-long-enough',salt);const encrypted=await M.encrypt(data,key,salt);
- assert.ok(!JSON.stringify(encrypted).includes('Juniper'));
- const opened=await M.decrypt(encrypted,key);assert.equal(opened.companies[0].name,'Juniper Lawn Care');
+ assert.ok(!JSON.stringify(encrypted).includes('Fairhaven'));
+ const opened=await M.decrypt(encrypted,key);assert.equal(opened.companies[0].name,'Fairhaven Lawn & Landscape');
  const other=await M.derive('different-test-only-key',salt);await assert.rejects(M.decrypt(encrypted,other));
  const bad={...encrypted,data:encrypted.data.slice(0,-8)+'AAAAAAAA'};await assert.rejects(M.decrypt(bad,key));
  const malformed=M.sampleData();malformed.companies[0].channels=[null];assert.throws(()=>M.validate(malformed));
