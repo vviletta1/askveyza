@@ -25,7 +25,7 @@
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error(result.error || 'Delivery could not be confirmed.');
       form.reset();
-      status.textContent = 'Your design request was accepted for delivery to Violetta. She’ll reply to the email you entered.';
+      status.textContent = 'Your design request was sent to Ask.Veyza. We’ll reply to the email you entered.';
     } catch (error) {
       status.textContent = (error.name === 'TimeoutError' ? 'We could not confirm delivery in time.' : error.message) + ' Your details are still here. ';
       const link = document.createElement('a');
