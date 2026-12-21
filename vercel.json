@@ -7,6 +7,9 @@
     },
     "api/scan.js": {
       "maxDuration": 30
+    },
+    "api/quick-scan.js": {
+      "maxDuration": 20
     }
   },
   "redirects": [

@@ -81,6 +81,10 @@ test('Public routes expose the tools and keep the owner scanner private',async t
   assert.equal((await fetch(base+'/api/homepage-check')).status,405);
   assert.equal((await post('/api/homepage-check',{domain:'mybusiness.com'},'https://otherbusiness.com')).status,403);
   assert.equal((await post('/api/homepage-check',{domain:'someone@mybusiness.com'})).status,400);
+  assert.equal((await fetch(base+'/api/quick-scan')).status,405);
+  assert.equal((await post('/api/quick-scan',{url:'mybusiness.com'},'https://otherbusiness.com')).status,403);
+  assert.equal((await post('/api/quick-scan',{url:'http://127.0.0.1/'})).status,400);
+  assert.equal((await post('/api/quick-scan',{url:'localhost'})).status,400);
   const owner = await post('/api/scan',{url:'https://mybusiness.com'});
   assert.ok([401,503].includes(owner.status));
 });

@@ -5,7 +5,7 @@
   <title>Google review replies | Free business tool by Ask.Veyza</title>
   <meta name="description" content="Write a thoughtful reply to any Google review in seconds, and get ready-to-send messages that ask happy customers for a review. Free, no sign-up.">
   <link rel="canonical" href="https://www.askveyza.com/reviews"><link rel="icon" href="/assets/images/veyza-icon.svg">
-  <link rel="stylesheet" href="/assets/client-tools.css"><link rel="stylesheet" href="/assets/reviews.css"><script defer src="/assets/reviews.js"></script>
+  <link rel="stylesheet" href="/assets/client-tools.css"><link rel="stylesheet" href="/assets/reviews.css"><script defer src="/assets/vendor/qrcode.js"></script><script defer src="/assets/reviews.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to review tools</a>
@@ -16,6 +16,7 @@
   <div class="rv-tabs" role="tablist" aria-label="Review tools">
     <button role="tab" aria-selected="true" aria-controls="replyPanel" id="tabReply">Reply to a review</button>
     <button role="tab" aria-selected="false" aria-controls="askPanel" id="tabAsk">Ask for reviews</button>
+    <button role="tab" aria-selected="false" aria-controls="signPanel" id="tabSign">Review QR sign</button>
   </div>
 
   <!-- Reply to a review -->
@@ -59,6 +60,23 @@
       <p class="small-note">Send one personal message to each customer after a job you're proud of. Google doesn't allow offering discounts or gifts in exchange for reviews.</p>
       <div id="asks" aria-live="polite"></div>
     </section>
+  </div>
+
+  <!-- QR counter sign -->
+  <div class="rv-layout" id="signPanel" role="tabpanel" aria-labelledby="tabSign" hidden>
+    <section class="paper"><h2>Make a counter sign</h2>
+      <p class="small-note">Print it for your counter, register, packaging or delivery boxes. Customers scan the code with their phone camera and land right on your Google review form.</p>
+      <form id="signForm" autocomplete="off">
+        <label for="signBiz">Business name</label><input id="signBiz" maxlength="60" placeholder="e.g. Sunrise Bakery">
+        <label for="signLink">Your Google review link</label><input id="signLink" type="url" maxlength="300" placeholder="https://g.page/r/...">
+        <label for="signHead">Headline</label><select id="signHead"><option>Loved your visit?</option><option>Enjoyed your order?</option><option>Thank you for choosing us!</option><option>How did we do?</option></select>
+        <label for="signColor">Color</label><select id="signColor"><option value="#5230e6">Violet</option><option value="#1d1719">Black</option><option value="#b84d67">Rose</option><option value="#1f6f4a">Green</option><option value="#1f4f9c">Blue</option></select>
+        <details class="rv-help"><summary>Where do I find my review link?</summary><p>On Google, search your business while signed in, open your Business Profile and choose <b>Ask for reviews</b> (or <b>Get more reviews</b>). Copy the link it gives you.</p></details>
+      </form>
+      <div class="controls"><button type="button" id="printSign">Print sign</button><button type="button" class="secondary" id="downloadSign">Download image</button></div>
+      <p class="feedback" id="signStatus" role="status"></p>
+    </section>
+    <section class="paper rv-signwrap"><h2>Preview</h2><div class="rv-sign" id="signCard"><div class="rv-sign-in"><p class="rv-sign-head" id="sHead">Loved your visit?</p><p class="rv-sign-sub">Leave us a Google review</p><div class="rv-qr" id="sQR"></div><p class="rv-sign-stars" aria-hidden="true">★★★★★</p><p class="rv-sign-scan">Scan with your phone camera</p><p class="rv-sign-biz" id="sBiz">Your business</p></div></div></section>
   </div>
 
   <section class="paper rv-more"><h2>Want reviews to work harder for you?</h2><p>Ask.Veyza can add a reviews section to your website, put a "Leave us a review" button where happy customers see it, and keep an eye on new reviews for you.</p><div class="controls"><a class="rv-btn" href="/#contact">Ask about review help</a><a href="/#pricing">See website plans</a></div></section>

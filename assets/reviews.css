@@ -27,3 +27,22 @@
 .rv-more p{color:var(--muted);max-width:46rem}
 .rv-btn{display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1rem;border-radius:8px;background:var(--purple);color:#fff;text-decoration:none;font-weight:650}
 @media(max-width:820px){.rv-layout{grid-template-columns:1fr}}
+/* QR counter sign */
+.rv-signwrap{display:grid;gap:.8rem;justify-items:center}
+.rv-signwrap h2{justify-self:start}
+.rv-sign{--sign:#5230e6;width:min(100%,360px);aspect-ratio:8/11;background:#fff;border:1px solid #e2dcea;border-radius:10px;box-shadow:0 24px 50px -30px rgba(40,20,90,.45);border-top:8px solid var(--sign);border-bottom:8px solid var(--sign);display:grid;place-items:center;text-align:center}
+.rv-sign-in{display:grid;justify-items:center;gap:.35rem;padding:1.2rem}
+.rv-sign-head{font:800 1.55rem/1.15 system-ui,sans-serif;color:var(--sign);letter-spacing:-.02em}
+.rv-sign-sub{font-weight:600;color:#222}
+.rv-qr{width:62%;margin:.5rem 0;border:1px solid #e5e5e5}
+.rv-qr svg{display:block;width:100%;height:auto}
+.rv-qr.sample{opacity:.35}
+.rv-sign-stars{color:#f4b400;font-size:1.25rem;letter-spacing:2px}
+.rv-sign-scan{color:#555;font-size:.9rem}
+.rv-sign-biz{font:800 1.15rem/1.2 system-ui,sans-serif;color:var(--sign);margin-top:.2rem}
+@media print{
+ body.rv-printing *{visibility:hidden}
+ body.rv-printing #signCard,body.rv-printing #signCard *{visibility:visible}
+ body.rv-printing #signCard{position:fixed;left:50%;top:.4in;transform:translateX(-50%);width:6.5in;box-shadow:none;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.rv-printing .rv-qr.sample{opacity:1}
+}

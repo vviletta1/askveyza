@@ -136,12 +136,68 @@
   $('#askForm').addEventListener('input', askMessages);
   $('#askForm').addEventListener('submit', (e) => e.preventDefault());
 
-  const tabs = [['#tabReply', '#replyPanel'], ['#tabAsk', '#askPanel']];
+  // ---- QR counter sign ----
+  function qrMatrix(text) {
+    if (typeof qrcode !== 'function') return null;
+    const q = qrcode(0, 'M'); q.addData(text); q.make();
+    const n = q.getModuleCount(), m = [];
+    for (let r = 0; r < n; r++) { m.push([]); for (let c = 0; c < n; c++) m[r].push(q.isDark(r, c)); }
+    return m;
+  }
+  function validLink(t) { try { const u = new URL(t); return /^https?:$/.test(u.protocol) && u.hostname.includes('.'); } catch (e) { return false; } }
+  function drawSign() {
+    const biz = val('signBiz') || 'Your business', link = val('signLink'), color = $('#signColor').value;
+    $('#sHead').textContent = $('#signHead').value; $('#sBiz').textContent = biz;
+    $('#signCard').style.setProperty('--sign', color);
+    const box = $('#sQR'), status = $('#signStatus');
+    const ok = validLink(link);
+    const m = qrMatrix(ok ? link : 'https://www.askveyza.com/reviews');
+    if (!m) { box.textContent = 'QR code unavailable'; return; }
+    const n = m.length, q = 4; let rects = '';
+    m.forEach((row, r) => row.forEach((d, c) => { if (d) rects += `<rect x="${c + q}" y="${r + q}" width="1.02" height="1.02"/>`; }));
+    box.innerHTML = `<svg viewBox="0 0 ${n + q * 2} ${n + q * 2}" role="img" aria-label="QR code for your Google review link" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><g fill="#111">${rects}</g></svg>`;
+    box.classList.toggle('sample', !ok);
+    status.textContent = ok ? 'Ready. Scan the preview with your phone to test it before printing.' : 'Paste your Google review link to make your real code. The preview shows a sample code.';
+    $('#printSign').disabled = $('#downloadSign').disabled = !ok;
+  }
+  function signCanvas() {
+    const W = 1200, H = 1650, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+    const color = $('#signColor').value, m = qrMatrix(val('signLink'));
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+    x.fillStyle = color; x.fillRect(0, 0, W, 26); x.fillRect(0, H - 26, W, 26);
+    x.textAlign = 'center'; x.fillStyle = color; x.font = '800 92px system-ui,-apple-system,"Segoe UI",sans-serif';
+    x.fillText($('#signHead').value, W / 2, 200, W - 120);
+    x.fillStyle = '#222'; x.font = '500 54px system-ui,sans-serif'; x.fillText('Leave us a Google review', W / 2, 290);
+    const n = m.length, q = 4, size = 760, cell = size / (n + q * 2), ox = (W - size) / 2, oy = 360;
+    x.fillStyle = '#fff'; x.fillRect(ox, oy, size, size); x.strokeStyle = '#ddd'; x.lineWidth = 3; x.strokeRect(ox, oy, size, size);
+    x.fillStyle = '#111'; m.forEach((row, r) => row.forEach((d, c) => { if (d) x.fillRect(Math.floor(ox + (c + q) * cell), Math.floor(oy + (r + q) * cell), Math.ceil(cell), Math.ceil(cell)); }));
+    x.fillStyle = '#f4b400'; x.font = '64px system-ui,sans-serif'; x.fillText('★★★★★', W / 2, oy + size + 110);
+    x.fillStyle = '#444'; x.font = '500 44px system-ui,sans-serif'; x.fillText('Scan with your phone camera', W / 2, oy + size + 190);
+    x.fillStyle = color; x.font = '800 66px system-ui,sans-serif'; x.fillText(val('signBiz') || 'Your business', W / 2, oy + size + 300, W - 120);
+    return cv;
+  }
+  $('#signForm').addEventListener('input', drawSign);
+  $('#signForm').addEventListener('change', drawSign);
+  $('#signForm').addEventListener('submit', (e) => e.preventDefault());
+  $('#printSign').addEventListener('click', () => { document.body.classList.add('rv-printing'); window.print(); setTimeout(() => document.body.classList.remove('rv-printing'), 500); });
+  $('#downloadSign').addEventListener('click', () => {
+    const a = document.createElement('a'); a.href = signCanvas().toDataURL('image/png');
+    a.download = ((val('signBiz') || 'review') .replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'review') + '-review-sign.png';
+    document.body.append(a); a.click(); a.remove();
+  });
+  // share the business name and link between the Ask and Sign tabs
+  [['askBiz', 'signBiz'], ['askLink', 'signLink']].forEach(([a1, b1]) => {
+    $('#' + a1).addEventListener('input', () => { if (!$('#' + b1).dataset.touched) { $('#' + b1).value = $('#' + a1).value; drawSign(); } });
+    $('#' + b1).addEventListener('input', () => { $('#' + b1).dataset.touched = '1'; });
+  });
+
+  const tabs = [['#tabReply', '#replyPanel'], ['#tabAsk', '#askPanel'], ['#tabSign', '#signPanel']];
   tabs.forEach(([t, p]) => $(t).addEventListener('click', () => {
     tabs.forEach(([t2, p2]) => { $(t2).setAttribute('aria-selected', String(t2 === t)); $(p2).hidden = p2 !== p; });
-    history.replaceState(null, '', p === '#askPanel' ? '#ask' : '#reply');
+    history.replaceState(null, '', p === '#askPanel' ? '#ask' : p === '#signPanel' ? '#sign' : '#reply');
   }));
   if (location.hash === '#ask') $('#tabAsk').click();
+  if (location.hash === '#sign') $('#tabSign').click();
 
-  setStars(5); askMessages();
+  setStars(5); askMessages(); drawSign();
 })();
