@@ -77,3 +77,16 @@ summary {cursor:pointer;font-weight:700;min-height:44px;padding:.5rem 0}.small-n
 #designForm .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
 #designForm textarea{display:block;width:100%;min-height:5rem;padding:.6rem;border:1px solid #998fa5;border-radius:7px;font:inherit}
 #designForm button{margin-top:1.2rem}
+/* screen-share emphasis on the guide page */
+.share-banner{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:0 0 1.4rem;padding:1rem 1.2rem;border-radius:14px;background:linear-gradient(135deg,#6a43ff,#8a4dff);color:#fff;text-decoration:none}
+.share-banner b{font-size:1.05rem}
+.share-banner .share-go{margin-left:auto;font-weight:650;white-space:nowrap}
+.share-badge{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.3rem .7rem;font-size:.75rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase;background:#efeaff;color:#5230e6}
+.share-banner .share-badge{background:rgba(255,255,255,.18);color:#fff}
+.share-badge:before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#22c58b}
+.live-help{border:2px solid #6a43ff!important;scroll-margin-top:1rem}
+.live-help h2{font-size:clamp(1.6rem,3vw,2.2rem)!important;margin-top:.7rem!important}
+.live-help .share-uses{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.live-help .share-uses li{background:#f6f3ff;border:1px solid #e3dcff;border-radius:12px;padding:.9rem 1rem;display:grid;gap:.25rem}
+.live-help .share-uses span{color:var(--muted);font-size:.93rem}
+@media(max-width:760px){.live-help .share-uses{grid-template-columns:1fr}.share-banner .share-go{margin-left:0}}
