@@ -1,0 +1,97 @@
+/* Professional refresh (Dec 2026): calmer palette, stronger type, readable sizes, cleaner cards.
+   Loaded last on the homepage so it overrides the older layers without touching their markup or scripts. */
+:root{
+ --ink:#14121c;--navy:#15122a;--muted:#5f5b6b;--violet:#5b45d6;--violet-d:#4732bd;--soft:#f1eefc;
+ --paper:#fbfaf8;--line:#e6e3ea;--white:#fff;--shadow:0 24px 60px -32px rgba(20,18,40,.28);
+ --av-h:"Inter Tight",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+ --av-b:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+body{font-family:var(--av-b);background:var(--paper);color:var(--ink);letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.logo,.section-head h2,.plan h3,.price,.cta h2{font-family:var(--av-h)!important;letter-spacing:-.03em}
+
+/* header */
+header{background:rgba(251,250,248,.92);border-bottom:1px solid var(--line)}
+.nav{height:76px}
+.logo{font-size:1.4rem;font-weight:700;color:var(--ink)}
+.logo span{color:var(--violet)}
+nav a{font-size:.9rem!important;font-weight:500;color:#45414f!important}
+nav a:hover,nav a.active{color:var(--ink)!important}
+.nav-cta{background:var(--ink)!important;color:#fff!important;font-size:.85rem!important;padding:12px 18px!important;border-radius:8px}
+.nav-cta:hover{background:var(--violet)!important}
+.site-tabs a{font-size:.85rem}
+
+/* buttons */
+.btn{border-radius:8px;font-size:.95rem;font-weight:600;min-height:48px;letter-spacing:-.01em;transition:background .2s,border-color .2s,color .2s}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none}
+.btn.primary:hover{background:var(--violet);border-color:var(--violet)}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid #cfcad8}
+.btn.secondary:hover{border-color:var(--ink)}
+
+/* labels */
+.kicker,.hero-v2 .eyebrow{font-size:.78rem!important;font-weight:600;letter-spacing:.14em!important;color:var(--violet)!important}
+.hero-v2 .eyebrow i{background:var(--violet)}
+
+/* hero */
+.hero-v2{background:var(--paper)}
+.hero-v2 h1{font-weight:600;font-size:clamp(3rem,5.2vw,4.8rem);letter-spacing:-.045em;line-height:1.02;color:var(--ink)}
+.hero-v2 h1 em{color:var(--violet)}
+.hero-v2 .hero-copy>p{font-size:1.12rem;line-height:1.7;max-width:500px;color:var(--muted)}
+.hero-v2 .hero-copy .hero-price{font-size:.92rem;line-height:1.7;color:var(--muted)}
+.hero-price strong{color:var(--ink)}
+.hero-price a{color:var(--violet);font-weight:600}
+.hero-tool-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
+.showcase-top{font-size:.72rem;letter-spacing:.14em;color:var(--muted)}
+.showcase-tabs button{font-size:.82rem}
+.showcase-caption,.showcase-bottom p{font-size:.88rem}
+.hero-bottom-line{font-size:.78rem!important;color:var(--muted)}
+
+/* sections */
+section{padding:104px 0}
+.section-head{margin-bottom:48px}
+.section-head h2{font-weight:600;font-size:clamp(2.2rem,3.8vw,3.4rem);line-height:1.05;color:inherit}
+.section-head p{font-size:1.06rem;line-height:1.7;color:var(--muted)}
+.service .section-head p,.service .feature p{color:#bdb8d0}
+.service,.how-dark,#how{--card:#1e1a36}
+.fine,.setup,.buyout span,.compare-source,.strip span,.video-list span{font-size:.9rem;color:var(--muted)}
+
+/* cards */
+.feature,.step,.plan,.growth-card,.faq-item,.answer-card,.before-card,.after-card,.term-note,.comparison,.budget-note,.cta-box,.scope-card{border-radius:14px}
+.plan,.growth-card,.faq-item,.answer-card,.comparison,.budget-note{background:#fff;border:1px solid var(--line);box-shadow:none}
+.free-tools [class*=card],.free-tools article{border-radius:14px}
+
+/* pricing */
+.plans{gap:18px}
+.plan{padding:32px}
+.plan h3{font-size:1.35rem;font-weight:600}
+.price{font-size:2.7rem;font-weight:600;letter-spacing:-.04em;color:var(--ink)}
+.price span{font-size:1rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan.pop{border:2px solid var(--violet);box-shadow:0 30px 60px -36px rgba(91,69,214,.55)}
+.popular{background:var(--soft)!important;color:var(--violet-d)!important;border-radius:6px!important;font-weight:600}
+.plan li{line-height:1.5}
+.term-note{background:var(--navy)}
+
+/* Veyza Studio add-ons */
+.studio-addons{margin-top:56px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:40px}
+.studio-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:28px}
+.studio-head h3{font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:600;margin:10px 0 0;line-height:1.1}
+.studio-head p{max-width:430px;margin:0;color:var(--muted);font-size:1rem;line-height:1.65}
+.studio-price{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.studio-price span{border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:.92rem;color:var(--ink);background:var(--paper)}
+.studio-price b{font-weight:700}
+.studio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.studio-card{border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;background:var(--paper)}
+.studio-card .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--violet-d);background:var(--soft);border-radius:6px;padding:6px 9px}
+.studio-card h4{font-size:1.3rem;font-weight:600;margin:16px 0 4px;letter-spacing:-.02em}
+.studio-card .who{font-size:.9rem;color:var(--muted);margin:0 0 12px}
+.studio-card p{font-size:.98rem;line-height:1.6;margin:0 0 18px;color:#3d3947}
+.studio-card a{margin-top:auto;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:3px}
+.studio-card a:hover{color:var(--violet);border-color:var(--violet)}
+.studio-fine{font-size:.88rem;color:var(--muted);margin:20px 0 0;line-height:1.6}
+
+@media(max-width:900px){.studio-grid{grid-template-columns:1fr}.studio-addons{padding:26px}}
+@media(max-width:650px){
+ .hero-v2 h1{font-size:2.7rem}
+ section{padding:76px 0}
+ .plan{padding:26px}
+ .studio-addons{padding:22px;margin-top:40px}
+}
