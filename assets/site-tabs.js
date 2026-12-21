@@ -10,7 +10,7 @@ const pageRoutes = {
 const deepRoutePage = {
   top:'home',home:'home','free-tools':'home',service:'home',how:'how','demo-video':'how',difference:'how','start-simple':'how',
   services:'services',growth:'services','ads-seo':'services','sample-report':'services','business-twin':'services',
-  pricing:'pricing',questions:'pricing',contact:'contact',request:'contact'
+  pricing:'pricing','studio-addons':'pricing',questions:'pricing',contact:'contact',request:'contact'
 };
 const managedSections = [...new Set(Object.values(pageRoutes).flat().flatMap(selector => [...document.querySelectorAll(selector)]))];
 function showSitePage(route, shouldScroll = true) {
