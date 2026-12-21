@@ -3,3 +3,24 @@
 .preview-grid[data-mode=compare] .business-links>a:not(.nav-quote){display:none}.preview-grid[data-mode=compare] .business-logo{font-size:22px}.preview-grid[data-mode=compare] .business-hero{min-height:500px}.preview-grid[data-mode=compare] .hero-content{width:100%}.preview-grid[data-mode=compare] .hero-content h2{font-size:48px}.preview-grid[data-mode=compare] .hero-stamp{display:none}.preview-grid[data-mode=compare] .care-cards,.preview-grid[data-mode=compare] .section-heading,.preview-grid[data-mode=compare] .approach,.preview-grid[data-mode=compare] .quote-section{grid-template-columns:1fr}.preview-grid[data-mode=compare] .section-heading>p:last-child{margin-top:20px}.preview-grid[data-mode=compare] .service-ribbon{flex-direction:column}.preview-grid[data-mode=compare] .care-section{padding-top:40px;padding-bottom:40px}.preview-grid[data-mode=compare] .card-icon{margin-bottom:15px}.preview-grid[data-mode=compare] .approach{gap:25px}.preview-grid[data-mode=compare] .approach-art{min-height:240px}
 @media(max-width:760px){.studio-brand small{display:none}.studio-link{font-size:10px}.intro{display:block;padding-top:40px}.intro-note{margin-top:25px;max-width:100%;font-size:15px}.intro-note .disclosure{max-width:400px}.intro h1{letter-spacing:-2.5px}.preview-toolbar{flex-wrap:wrap;gap:15px}.project-name{width:100%}.view-controls button{padding:9px 13px;font-size:11px}.report-link{font-size:10px}.preview-grid[data-mode=compare]{grid-template-columns:1fr}.business-nav{padding:18px 5%}.business-links{gap:12px}.business-links>a:not(.nav-quote){display:none}.business-logo{font-size:24px}.nav-quote{font-size:10px;padding:10px 15px}.business-hero{min-height:540px}.hero-content{padding:60px 7%;width:100%}.hero-content h2{font-size:52px;letter-spacing:-2px}.hero-content p{font-size:11px}.hero-stamp{width:95px;height:95px;font-size:8px;right:5%;bottom:9%}.hero-stamp em{font-size:17px}.hero-stamp>span{font-size:16px}.service-ribbon{flex-direction:column;font-size:9px;gap:10px}.service-ribbon i{margin:0 7px}.care-section{padding:45px 7%}.section-heading,.care-cards,.approach,.quote-section{grid-template-columns:1fr}.section-heading>p:last-child{margin-top:20px;max-width:100%}.care-cards{gap:12px}.card-icon{margin-bottom:18px}.care-cards article{padding:24px}.care-cards p{font-size:12px}.care-cards a{font-size:11px;margin-top:15px}.approach{margin-bottom:40px;gap:30px}.approach-art{min-height:280px}.approach-copy li p{font-size:12px}.quote-section{gap:25px;padding:40px 7%}.business-footer{flex-direction:column;gap:12px}.report{padding-top:50px;padding-bottom:50px}.report-heading{display:block}.report-heading h2{font-size:34px}.report-heading>p{margin-top:20px}.final-cta h2{letter-spacing:-2px}.studio-footer p{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Real-business example details (Fairhaven) */
+.biz-topbar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#173a2a;color:#d9e8dc;font-size:12px;padding:8px 32px}
+.biz-topbar a{color:#fff;font-weight:600;text-decoration:none}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ghost-button{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid rgba(255,255,255,.55);border-radius:4px;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.ghost-button:hover{background:rgba(255,255,255,.12)}
+.trust-row{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:22px 0 0;font-size:13px;color:rgba(255,255,255,.9)}
+.trust-row li:before{content:"✓ ";color:#d6f36b;font-weight:700}
+.card-price{display:block;margin:6px 0 14px;font-size:22px;font-weight:700;color:#173a2a;letter-spacing:-.02em}
+.card-price small{font-size:13px;font-weight:500;color:#5f6f63;letter-spacing:0}
+.area-section{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;padding:64px 64px;background:#f3f6ef;align-items:start}
+.area-section h2{font-size:clamp(28px,3vw,40px);margin:8px 0 18px;font-weight:500;letter-spacing:-.03em;color:#173a2a}
+.area-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.area-list li{background:#fff;border:1px solid #d9e2d4;border-radius:999px;padding:8px 14px;font-size:14px;color:#173a2a}
+.hours-card{background:#fff;border:1px solid #d9e2d4;border-radius:10px;padding:24px}
+.hours-card h3{margin:0 0 10px;font-size:18px;color:#173a2a}
+.hours-card p{display:flex;justify-content:space-between;margin:0;padding:10px 0;border-bottom:1px solid #edf1ea;font-size:14px}
+.hours-card b{color:#173a2a}
+.hours-card .hours-note{display:block;border:0;color:#5f6f63;font-size:13px;padding-bottom:0}
+@media(max-width:760px){.biz-topbar{padding:8px 18px;font-size:11px}.biz-topbar span:nth-child(2){display:none}.area-section{grid-template-columns:1fr;padding:44px 22px;gap:24px}}

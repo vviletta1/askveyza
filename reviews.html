@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google review replies | Free business tool by Ask.Veyza</title>
+  <meta name="description" content="Write a thoughtful reply to any Google review in seconds, and get ready-to-send messages that ask happy customers for a review. Free, no sign-up.">
+  <link rel="canonical" href="https://www.askveyza.com/reviews"><link rel="icon" href="/assets/images/veyza-icon.svg">
+  <link rel="stylesheet" href="/assets/client-tools.css"><link rel="stylesheet" href="/assets/reviews.css"><script defer src="/assets/reviews.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to review tools</a>
+<header class="tool-header"><a class="wordmark" href="/">ask<span>.</span>veyza</a><a href="/#free-tools">All free tools</a></header>
+<main class="workbench" id="main">
+  <header class="intro"><p class="overline">Free business tool</p><h1>Google review replies</h1><p>Reply to every review the right way, and ask happy customers for more. Pick a few details and get ready-to-paste replies. Nothing you type leaves this page.</p></header>
+
+  <div class="rv-tabs" role="tablist" aria-label="Review tools">
+    <button role="tab" aria-selected="true" aria-controls="replyPanel" id="tabReply">Reply to a review</button>
+    <button role="tab" aria-selected="false" aria-controls="askPanel" id="tabAsk">Ask for reviews</button>
+  </div>
+
+  <!-- Reply to a review -->
+  <div class="rv-layout" id="replyPanel" role="tabpanel" aria-labelledby="tabReply">
+    <section class="paper"><h2>About the review</h2>
+      <form id="replyForm" autocomplete="off">
+        <label for="biz">Your business name</label><input id="biz" maxlength="80" placeholder="e.g. Sunrise Bakery">
+        <label for="who">Reviewer's first name <small>(optional)</small></label><input id="who" maxlength="40" placeholder="e.g. Maria">
+        <fieldset class="rv-stars"><legend>Star rating</legend>
+          <div class="rv-starrow" id="stars" role="radiogroup" aria-label="Star rating">
+            <button type="button" role="radio" aria-checked="false" data-s="1" aria-label="1 star">★</button><button type="button" role="radio" aria-checked="false" data-s="2" aria-label="2 stars">★</button><button type="button" role="radio" aria-checked="false" data-s="3" aria-label="3 stars">★</button><button type="button" role="radio" aria-checked="false" data-s="4" aria-label="4 stars">★</button><button type="button" role="radio" aria-checked="true" data-s="5" aria-label="5 stars">★</button>
+          </div>
+        </fieldset>
+        <label for="liked" id="likedLabel">What did they mention? <small>(optional)</small></label><input id="liked" maxlength="90" placeholder="e.g. the birthday cake, our team, fast service">
+        <div id="issueBox" hidden><label for="issue">What went wrong? <small>(optional)</small></label><input id="issue" maxlength="90" placeholder="e.g. the order was late"></div>
+        <label for="tone">Tone</label><select id="tone"><option value="warm">Warm and friendly</option><option value="pro">Professional</option><option value="short">Short and simple</option></select>
+        <div id="contactBox" hidden><label for="contact">How can they reach you? <small>(recommended)</small></label><input id="contact" maxlength="80" placeholder="e.g. (713) 555-0100 or owner@yourbusiness.com"></div>
+        <label for="sign">Sign as <small>(optional)</small></label><input id="sign" maxlength="60" placeholder="e.g. Violetta, owner">
+      </form>
+    </section>
+    <section class="paper"><div class="section-title"><h2>Your replies</h2><button type="button" class="secondary" id="shuffle">Show other wording</button></div>
+      <p class="small-note" id="replyHint">Pick the one that sounds most like you, edit anything, then copy it.</p>
+      <div id="replies" aria-live="polite"></div>
+      <details class="rv-tips" open><summary>Good habits for review replies</summary><ul id="tips"></ul></details>
+    </section>
+  </div>
+
+  <!-- Ask for reviews -->
+  <div class="rv-layout" id="askPanel" role="tabpanel" aria-labelledby="tabAsk" hidden>
+    <section class="paper"><h2>Your details</h2>
+      <form id="askForm" autocomplete="off">
+        <label for="askBiz">Your business name</label><input id="askBiz" maxlength="80" placeholder="e.g. Sunrise Bakery">
+        <label for="askCust">Customer's first name <small>(optional)</small></label><input id="askCust" maxlength="40" placeholder="e.g. Maria">
+        <label for="askWhat">What did you do for them? <small>(optional)</small></label><input id="askWhat" maxlength="80" placeholder="e.g. your daughter's birthday cake">
+        <label for="askLink">Your Google review link</label><input id="askLink" type="url" maxlength="200" placeholder="https://g.page/r/...">
+        <details class="rv-help"><summary>Where do I find my review link?</summary><ol><li>Search your business name on Google while signed in to the account that manages it.</li><li>In your Business Profile, choose <b>Read reviews</b>, then <b>Get more reviews</b> (it may say <b>Ask for reviews</b>).</li><li>Copy the short link and paste it here.</li></ol></details>
+        <label for="askSign">Sign as <small>(optional)</small></label><input id="askSign" maxlength="60" placeholder="e.g. Violetta">
+      </form>
+    </section>
+    <section class="paper"><h2>Ready-to-send messages</h2>
+      <p class="small-note">Send one personal message to each customer after a job you're proud of. Google doesn't allow offering discounts or gifts in exchange for reviews.</p>
+      <div id="asks" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="paper rv-more"><h2>Want reviews to work harder for you?</h2><p>Ask.Veyza can add a reviews section to your website, put a "Leave us a review" button where happy customers see it, and keep an eye on new reviews for you.</p><div class="controls"><a class="rv-btn" href="/#contact">Ask about review help</a><a href="/#pricing">See website plans</a></div></section>
+  <noscript><p>Enable JavaScript to create replies.</p></noscript>
+</main><footer class="tool-footer"><a href="/#contact">Ask Violetta for help</a><a href="/quotes">Quote follow-up</a><a href="/privacy">Privacy</a></footer>
+</body></html>
